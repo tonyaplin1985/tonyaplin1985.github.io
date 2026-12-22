@@ -1,0 +1,2483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- ==========================================================
+     TONY APLIN - FOOTBALL COACHING PAGE
+
+     File: pages/football-coaching.html
+
+     CONTENTS
+     ----------------------------------------------------------
+     SECTION 1   - Website configuration
+     SECTION 1.1 - Lucide icon library
+     SECTION 1.2 - Football coaching styling
+     SECTION 2   - Website body
+     SECTION 3   - Website header
+     SECTION 4   - Main navigation
+     SECTION 5   - Main page content
+     SECTION 6   - Coaching profile
+     SECTION 7   - Coaching career statistics
+     SECTION 8   - Coaching philosophy
+     SECTION 9   - Coaching career timeline
+     SECTION 10  - Sports and coaching qualifications
+     SECTION 11  - Tactical philosophy
+     SECTION 12  - Football data and performance analysis
+     SECTION 13  - Training session library
+     SECTION 14  - Coaching achievements
+     SECTION 15  - Coaching gallery
+     SECTION 16  - Website footer
+     SECTION 17  - Initialise Lucide icons
+========================================================== -->
+
+
+<!-- ==========================================================
+     SECTION 1: WEBSITE CONFIGURATION
+========================================================== -->
+
+<head>
+
+    <!-- Supports standard characters and emoji icons. -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the website responsive on mobile devices. -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Description used by search engines. -->
+    <meta name="description"
+          content="Tony Aplin - Football Manager and Coach.
+          Coaching experience, qualifications, player development,
+          tactical philosophy and football performance analysis.">
+
+    <!-- Title displayed in the browser tab. -->
+    <title>Tony Aplin | Football Coaching</title>
+
+    <!--
+        Connects this page to the shared website stylesheet.
+
+        ../ moves backwards out of the pages folder.
+    -->
+    <link rel="stylesheet" href="../style.css">
+
+
+    <!-- ======================================================
+         SECTION 1.1: LUCIDE ICON LIBRARY
+
+         Loads scalable outline icons.
+
+         Removes the requirement for individual icon images.
+    ======================================================= -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+
+    <!-- ======================================================
+         SECTION 1.2: FOOTBALL COACHING STYLING
+
+         Uses the existing website colour variables.
+
+         These styles are specific to the football coaching
+         page and do not change the homepage or Work page.
+    ======================================================= -->
+
+    <style>
+
+        /* ==================================================
+           SECTION 1.2.1: MAIN COACHING PAGE
+        ================================================== */
+
+        .coaching-page {
+
+            /* Uses the full available page width. */
+            width: 100%;
+
+            /* Creates space below the website header. */
+            margin-top: 20px;
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.2: COACHING INTRODUCTION
+        ================================================== */
+
+        .coaching-introduction {
+
+            /* Creates the metallic gradient background. */
+            background: linear-gradient(
+                135deg,
+                var(--card-colour, #162633),
+                var(--header-colour, #101e2b),
+                var(--background-colour, #0b1118)
+            );
+
+            /* Creates space inside the introduction. */
+            padding: 30px;
+
+            /* Adds the metallic border. */
+            border: 1px solid
+                var(--border-colour, #334b60);
+
+            /* Adds the red accent border. */
+            border-left: 3px solid
+                var(--accent-colour, #e63946);
+
+            /* Rounds the corners. */
+            border-radius: 12px;
+
+            /* Creates a subtle shadow. */
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+
+        }
+
+
+        /* Main introduction heading. */
+
+        .coaching-introduction h2 {
+
+            color: var(--heading-colour, #8fb3ce);
+
+            font-size: 36px;
+
+            margin-top: 10px;
+
+        }
+
+
+        /* Introduction subtitle. */
+
+        .coaching-introduction h3 {
+
+            color: var(--text-colour, #e2e8f0);
+
+            font-size: 22px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* Introduction paragraphs. */
+
+        .coaching-introduction p {
+
+            color: var(--secondary-text, #a0b4c5);
+
+            font-size: 16px;
+
+            line-height: 1.8;
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.3: COACHING CONTENT SECTIONS
+        ================================================== */
+
+        .coaching-section {
+
+            /* Creates space between sections. */
+            margin-top: 30px;
+
+            /* Creates internal spacing. */
+            padding: 25px;
+
+            /* Applies the metallic blue background. */
+            background-color:
+                var(--header-colour, #101e2b);
+
+            /* Adds the section border. */
+            border: 1px solid
+                var(--border-colour, #334b60);
+
+            /* Rounds the section corners. */
+            border-radius: 12px;
+
+            /* Creates a subtle shadow. */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+
+        }
+
+
+        /* Main section headings. */
+
+        .coaching-section h2 {
+
+            color: var(--heading-colour, #8fb3ce);
+
+            font-size: 28px;
+
+            margin-top: 10px;
+
+            padding-bottom: 12px;
+
+            border-bottom: 2px solid
+                var(--accent-colour, #e63946);
+
+        }
+
+
+        /* Standard section paragraphs. */
+
+        .coaching-section p {
+
+            color: var(--secondary-text, #a0b4c5);
+
+            line-height: 1.7;
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.4: SECTION LABELS
+
+           Small red labels displayed above section headings.
+        ================================================== */
+
+        .coaching-page .section-label {
+
+            color: var(--hover-colour, #ff7883);
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            margin: 0;
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.5: COACHING STATISTICS GRID
+        ================================================== */
+
+        .coaching-stats-grid {
+
+            /* Activates CSS Grid. */
+            display: grid;
+
+            /* Creates four equally sized columns. */
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            /* Creates spacing between cards. */
+            gap: 15px;
+
+            /* Creates space above the cards. */
+            margin-top: 25px;
+
+        }
+
+
+        /* Individual statistics cards. */
+
+        .coaching-stat-card {
+
+            background-color:
+                var(--card-colour, #162633);
+
+            border: 1px solid
+                var(--border-colour, #334b60);
+
+            border-radius: 10px;
+
+            padding: 25px 15px;
+
+            min-width: 0;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            gap: 12px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+            transition:
+                transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+
+        }
+
+
+        /* Statistics card outline icons. */
+
+        .coaching-stat-card svg {
+
+            width: 36px;
+
+            height: 36px;
+
+            color: var(--heading-colour, #8fb3ce);
+
+            stroke-width: 1.8;
+
+            transition:
+                color 0.3s ease,
+                transform 0.3s ease;
+
+        }
+
+
+        /* Large statistics values. */
+
+        .coaching-stat-value {
+
+            color: var(--text-colour, #e2e8f0);
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+        }
+
+
+        /* Statistics card descriptions. */
+
+        .coaching-stat-card p {
+
+            color: var(--secondary-text, #a0b4c5);
+
+            font-size: 14px;
+
+            line-height: 1.5;
+
+            margin: 0;
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.6: GENERAL COACHING CARD GRID
+        ================================================== */
+
+        .coaching-card-grid {
+
+            display: grid;
+
+            /* Three cards per row on desktop. */
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 15px;
+
+            margin-top: 25px;
+
+        }
+
+
+        /* Individual coaching cards. */
+
+        .coaching-card {
+
+            background-color:
+                var(--card-colour, #162633);
+
+            border: 1px solid
+                var(--border-colour, #334b60);
+
+            border-radius: 10px;
+
+            padding: 25px 20px;
+
+            min-height: 150px;
+
+            min-width: 0;
+
+            overflow-wrap: break-word;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: flex-start;
+
+            text-align: center;
+
+            gap: 12px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+            transition:
+                transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+
+        }
+
+
+        /* Coaching card outline icons. */
+
+        .coaching-card svg {
+
+            width: 36px;
+
+            height: 36px;
+
+            color: var(--heading-colour, #8fb3ce);
+
+            stroke-width: 1.8;
+
+            flex-shrink: 0;
+
+            transition:
+                color 0.3s ease,
+                transform 0.3s ease,
+                filter 0.3s ease;
+
+        }
+
+
+        /* Coaching card headings. */
+
+        .coaching-card h3 {
+
+            color: var(--heading-colour, #8fb3ce);
+
+            font-size: 19px;
+
+            line-height: 1.4;
+
+            margin: 0;
+
+        }
+
+
+        /* Coaching card descriptions. */
+
+        .coaching-card p {
+
+            color: var(--secondary-text, #a0b4c5);
+
+            font-size: 15px;
+
+            line-height: 1.7;
+
+            margin: 0;
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.7: CARD HOVER EFFECTS
+        ================================================== */
+
+        .coaching-card:hover,
+        .coaching-stat-card:hover {
+
+            /* Raises the card slightly. */
+            transform: translateY(-4px);
+
+            /* Changes the border to red. */
+            border-color:
+                var(--accent-colour, #e63946);
+
+            /* Creates the red lighting effect. */
+            box-shadow: 0 0 20px
+                var(--red-glow, rgba(230, 57, 70, 0.25));
+
+        }
+
+
+        /* Icon hover effects. */
+
+        .coaching-card:hover svg,
+        .coaching-stat-card:hover svg {
+
+            color: var(--accent-colour, #e63946);
+
+            transform: scale(1.1);
+
+            filter: drop-shadow(
+                0 0 8px
+                var(--red-glow, rgba(230, 57, 70, 0.25))
+            );
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.8: COACHING QUALIFICATION CARDS
+        ================================================== */
+
+        .coaching-qualification {
+
+            /* Adds a red accent across the top. */
+            border-top: 3px solid
+                var(--accent-colour, #e63946);
+
+            /* Vertically centres the qualification content. */
+            justify-content: center;
+
+            min-height: 170px;
+
+        }
+
+
+        /* Qualification dates. */
+
+        .coaching-qualification .coaching-year {
+
+            color: var(--hover-colour, #ff7883);
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.9: COACHING CAREER TIMELINE
+
+           Reuses the existing career timeline styling
+           from the shared style.css file.
+
+           This additional styling applies specifically
+           to the football coaching timeline.
+        ================================================== */
+
+        .coaching-role-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: flex-start;
+
+            gap: 20px;
+
+        }
+
+
+        /* Prevents the role text from overflowing. */
+
+        .coaching-role-text {
+
+            flex: 1;
+
+            min-width: 0;
+
+        }
+
+
+        /* Coaching role outline icons. */
+
+        .coaching-role-icon {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background-color:
+                var(--header-colour, #101e2b);
+
+            border: 1px solid
+                var(--border-colour, #334b60);
+
+            border-radius: 10px;
+
+            width: 65px;
+
+            height: 65px;
+
+            flex-shrink: 0;
+
+        }
+
+
+        .coaching-role-icon svg {
+
+            width: 30px;
+
+            height: 30px;
+
+            color: var(--heading-colour, #8fb3ce);
+
+            stroke-width: 1.8;
+
+        }
+
+
+        /* Changes the role icon when hovering over a card. */
+
+        .timeline-content:hover .coaching-role-icon {
+
+            border-color:
+                var(--accent-colour, #e63946);
+
+        }
+
+
+        .timeline-content:hover .coaching-role-icon svg {
+
+            color: var(--accent-colour, #e63946);
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.10: FUTURE DEVELOPMENT PANELS
+        ================================================== */
+
+        .coaching-future-panel {
+
+            background-color:
+                var(--card-colour, #162633);
+
+            border: 1px dashed
+                var(--border-colour, #334b60);
+
+            border-radius: 10px;
+
+            padding: 35px 20px;
+
+            margin-top: 25px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            text-align: center;
+
+            gap: 15px;
+
+        }
+
+
+        /* Future development panel icons. */
+
+        .coaching-future-panel svg {
+
+            width: 45px;
+
+            height: 45px;
+
+            color: var(--heading-colour, #8fb3ce);
+
+            stroke-width: 1.5;
+
+        }
+
+
+        .coaching-future-panel h3 {
+
+            color: var(--heading-colour, #8fb3ce);
+
+            margin: 0;
+
+        }
+
+
+        .coaching-future-panel p {
+
+            max-width: 650px;
+
+            margin: 0;
+
+        }
+
+
+        /* Development status label. */
+
+        .coaching-development-status {
+
+            display: inline-block;
+
+            background-color:
+                var(--blue-glow, rgba(143, 179, 206, 0.15));
+
+            border: 1px solid
+                var(--heading-colour, #8fb3ce);
+
+            color: var(--heading-colour, #8fb3ce);
+
+            padding: 6px 12px;
+
+            border-radius: 6px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.11: TABLET RESPONSIVE DESIGN
+        ================================================== */
+
+        @media (max-width: 900px) {
+
+            /* Displays two statistics cards per row. */
+
+            .coaching-stats-grid {
+
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+
+            }
+
+
+            /* Displays two coaching cards per row. */
+
+            .coaching-card-grid {
+
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+
+            }
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.12: MOBILE RESPONSIVE DESIGN
+        ================================================== */
+
+        @media (max-width: 600px) {
+
+            .coaching-introduction {
+
+                padding: 20px;
+
+            }
+
+
+            .coaching-introduction h2 {
+
+                font-size: 28px;
+
+            }
+
+
+            .coaching-introduction h3 {
+
+                font-size: 18px;
+
+            }
+
+
+            .coaching-section {
+
+                padding: 15px;
+
+            }
+
+
+            .coaching-section h2 {
+
+                font-size: 24px;
+
+            }
+
+
+            .coaching-stat-card {
+
+                padding: 20px 10px;
+
+            }
+
+
+            .coaching-stat-value {
+
+                font-size: 24px;
+
+            }
+
+
+            .coaching-stat-card svg,
+            .coaching-card svg {
+
+                width: 30px;
+
+                height: 30px;
+
+            }
+
+
+            .coaching-card {
+
+                padding: 20px 15px;
+
+            }
+
+
+            .coaching-card h3 {
+
+                font-size: 16px;
+
+            }
+
+
+            .coaching-card p {
+
+                font-size: 14px;
+
+            }
+
+
+            .coaching-role-header {
+
+                gap: 10px;
+
+            }
+
+
+            .coaching-role-icon {
+
+                width: 45px;
+
+                height: 45px;
+
+            }
+
+
+            .coaching-role-icon svg {
+
+                width: 24px;
+
+                height: 24px;
+
+            }
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.13: SMALL MOBILE DEVICES
+        ================================================== */
+
+        @media (max-width: 380px) {
+
+            .coaching-stats-grid,
+            .coaching-card-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.14: ACCESSIBILITY
+
+           Respects visitors who prefer reduced animations.
+        ================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .coaching-card,
+            .coaching-stat-card,
+            .coaching-card svg,
+            .coaching-stat-card svg {
+
+                transition: none;
+
+            }
+
+
+            .coaching-card:hover,
+            .coaching-stat-card:hover,
+            .coaching-card:hover svg,
+            .coaching-stat-card:hover svg {
+
+                transform: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<!-- ==========================================================
+     SECTION 2: WEBSITE BODY
+========================================================== -->
+
+<body>
+
+
+    <!-- ======================================================
+         SECTION 3: WEBSITE HEADER
+
+         Reuses the existing homepage header styling.
+    ======================================================= -->
+
+    <header class="site-header">
+
+        <div class="header-content">
+
+            <!-- My name and coaching subtitle. -->
+
+            <div class="header-text">
+
+                <h1>Tony Aplin</h1>
+
+                <p>
+                    Football Manager | Coach | Player Development
+                </p>
+
+            </div>
+
+
+            <!-- Circular profile photograph. -->
+
+            <img src="../images/profile/tony.jpeg"
+                 alt="Tony Aplin"
+                 class="profile-image">
+
+        </div>
+
+
+        <!-- ==================================================
+             SECTION 4: MAIN NAVIGATION
+
+             Highlights Football Coaching as the current page.
+        =================================================== -->
+
+        <nav class="main-navigation"
+             aria-label="Main navigation">
+
+
+            <!-- HOME PAGE -->
+
+            <a href="../index.html">
+
+                <span class="nav-icon"
+                      aria-hidden="true">🏠</span>
+
+                Home
+
+            </a>
+
+
+            <!-- WORK PAGE -->
+
+            <a href="work.html">
+
+                <span class="nav-icon"
+                      aria-hidden="true">💼</span>
+
+                Work
+
+            </a>
+
+
+            <!-- FOOTBALL COACHING PAGE -->
+
+            <a href="football-coaching.html"
+               class="active"
+               aria-current="page">
+
+                <span class="nav-icon"
+                      aria-hidden="true">⚽</span>
+
+                Football Coaching
+
+            </a>
+
+
+            <!-- SKEGNESS MASTERS PAGE -->
+
+            <a href="skegness-masters.html">
+
+                <span class="nav-icon"
+                      aria-hidden="true">⛳</span>
+
+                Skegness Masters
+
+            </a>
+
+
+            <!-- PROJECTS PAGE -->
+
+            <a href="projects.html">
+
+                <span class="nav-icon"
+                      aria-hidden="true">📊</span>
+
+                Projects
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ======================================================
+         SECTION 5: MAIN PAGE CONTENT
+    ======================================================= -->
+
+    <main class="coaching-page">
+
+
+        <!-- ==================================================
+             SECTION 6: COACHING PROFILE
+
+             Introduces my football coaching journey,
+             experience and passion for player development.
+        =================================================== -->
+
+        <section class="coaching-introduction">
+
+            <p class="section-label">
+                01 / Coaching Profile
+            </p>
+
+            <h2>My Football Coaching Journey</h2>
+
+            <h3>
+                Football Management | Coaching |
+                Player Development | Performance Analysis
+            </h3>
+
+            <p>
+                My football coaching journey began in 2002
+                with Nottingham Forest, where I started as
+                a Community Coach before progressing into
+                women's football with Nottingham Forest Ladies.
+            </p>
+
+            <p>
+                Over the years, I have had the opportunity
+                to coach and manage across a variety of
+                football environments, including community
+                football, youth development, university
+                football, sports tours and women's football.
+            </p>
+
+            <p>
+                My journey has taken me through Nottingham
+                Forest, Notts County, Nottingham University,
+                Masterclass Sports Tours, East Leake Bantams,
+                Gresley Rovers Ladies and Marlborough
+                Rovers Ladies.
+            </p>
+
+            <p>
+                These experiences have helped shape my
+                coaching philosophy, leadership skills and
+                understanding of player development, whilst
+                allowing me to work with players of different
+                ages, abilities and backgrounds.
+            </p>
+
+            <p>
+                I believe football coaching is about much
+                more than results on the pitch. It is about
+                developing individuals, building confidence,
+                creating a positive team culture and
+                providing players with the opportunity
+                to reach their full potential.
+            </p>
+
+            <p>
+                Alongside my coaching experience, my
+                professional background in data engineering
+                and analytics provides me with a different
+                perspective on the game. I am passionate
+                about combining traditional coaching methods
+                with modern technology, football data and
+                performance analysis to support decision-making
+                and improve individual and team performance.
+            </p>
+
+            <p>
+                I remain committed to continuously developing
+                myself as a coach and manager, challenging
+                my understanding of the game and creating
+                an environment where players enjoy their
+                football whilst striving to improve.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 7: COACHING CAREER STATISTICS
+
+             Provides a quick overview of my coaching journey.
+        =================================================== -->
+
+        <section class="coaching-section">
+
+            <p class="section-label">
+                02 / Career Overview
+            </p>
+
+            <h2>My Coaching Career at a Glance</h2>
+
+            <div class="coaching-stats-grid">
+
+
+                <!-- COACHING CAREER SPAN -->
+
+                <article class="coaching-stat-card">
+
+                    <i data-lucide="calendar-days"
+                       aria-hidden="true"></i>
+
+                    <span class="coaching-stat-value">
+                        24 Years
+                    </span>
+
+                    <p>
+                        Coaching Journey<br>
+                        2002 – 2026
+                    </p>
+
+                </article>
+
+
+                <!-- TOTAL COACHING ROLES -->
+
+                <article class="coaching-stat-card">
+
+                    <i data-lucide="users"
+                       aria-hidden="true"></i>
+
+                    <span class="coaching-stat-value">
+                        8
+                    </span>
+
+                    <p>
+                        Coaching &amp;<br>
+                        Management Roles
+                    </p>
+
+                </article>
+
+
+                <!-- TEAM MANAGEMENT ROLES -->
+
+                <article class="coaching-stat-card">
+
+                    <i data-lucide="clipboard-list"
+                       aria-hidden="true"></i>
+
+                    <span class="coaching-stat-value">
+                        4
+                    </span>
+
+                    <p>
+                        Team Management<br>
+                        Roles
+                    </p>
+
+                </article>
+
+
+                <!-- COACHING LICENCE -->
+
+                <article class="coaching-stat-card">
+
+                    <i data-lucide="award"
+                       aria-hidden="true"></i>
+
+                    <span class="coaching-stat-value">
+                        UEFA C
+                    </span>
+
+                    <p>
+                        Coaching Licence<br>
+                        Achieved 2009
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 8: COACHING PHILOSOPHY
+
+             Displays the core principles that underpin
+             my approach to football coaching.
+        =================================================== -->
+
+        <section class="coaching-section">
+
+            <p class="section-label">
+                03 / Coaching Principles
+            </p>
+
+            <h2>My Coaching Philosophy</h2>
+
+            <p>
+                My approach to coaching focuses on developing
+                individuals, improving collective performance
+                and creating an environment where players
+                can learn, enjoy and succeed.
+            </p>
+
+            <div class="coaching-card-grid">
+
+
+                <!-- PLAYER DEVELOPMENT -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="trending-up"
+                       aria-hidden="true"></i>
+
+                    <h3>Player Development</h3>
+
+                    <p>
+                        Helping individuals improve technically,
+                        tactically, physically and psychologically,
+                        whilst building confidence in their
+                        own abilities.
+                    </p>
+
+                </article>
+
+
+                <!-- TACTICAL AWARENESS -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="clipboard-list"
+                       aria-hidden="true"></i>
+
+                    <h3>Tactical Awareness</h3>
+
+                    <p>
+                        Developing intelligent footballers
+                        who understand the game, recognise
+                        opportunities and understand their
+                        individual and collective responsibilities.
+                    </p>
+
+                </article>
+
+
+                <!-- TEAM CULTURE -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="users"
+                       aria-hidden="true"></i>
+
+                    <h3>Team Culture</h3>
+
+                    <p>
+                        Creating a positive environment
+                        built on respect, commitment,
+                        accountability, trust and togetherness.
+                    </p>
+
+                </article>
+
+
+                <!-- DATA AND PERFORMANCE -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="chart-no-axes-combined"
+                       aria-hidden="true"></i>
+
+                    <h3>Data &amp; Performance</h3>
+
+                    <p>
+                        Combining coaching experience
+                        with football statistics and
+                        performance analysis to support
+                        informed decision-making.
+                    </p>
+
+                </article>
+
+
+                <!-- COMMUNICATION -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="messages-square"
+                       aria-hidden="true"></i>
+
+                    <h3>Communication</h3>
+
+                    <p>
+                        Building positive relationships
+                        through clear, constructive and
+                        honest communication with players
+                        and coaching staff.
+                    </p>
+
+                </article>
+
+
+                <!-- CONTINUOUS LEARNING -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="book-open"
+                       aria-hidden="true"></i>
+
+                    <h3>Continuous Learning</h3>
+
+                    <p>
+                        Continuously developing my knowledge,
+                        challenging my coaching methods and
+                        exploring new approaches to player
+                        and team development.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 9: COACHING CAREER TIMELINE
+
+             Displays my coaching and management experience
+             in reverse chronological order.
+
+             Reuses the career timeline design from
+             my professional Work page.
+        =================================================== -->
+
+        <section class="coaching-section">
+
+            <p class="section-label">
+                04 / Coaching Experience
+            </p>
+
+            <h2>My Coaching Journey</h2>
+
+            <p>
+                My coaching journey spans a variety of
+                football environments, providing opportunities
+                to develop my understanding of the game,
+                leadership and player development.
+            </p>
+
+            <div class="career-timeline">
+
+
+                <!-- ==========================================
+                     CAREER 1: MARLBOROUGH ROVERS LADIES
+                =========================================== -->
+
+                <article class="timeline-item">
+
+                    <div class="timeline-content">
+
+                        <div class="coaching-role-header">
+
+                            <div class="coaching-role-text">
+
+                                <p class="career-date">
+                                    2024 – 2026
+                                </p>
+
+                                <h3>Manager</h3>
+
+                                <h4>
+                                    Marlborough Rovers Ladies
+                                </h4>
+
+                            </div>
+
+                            <div class="coaching-role-icon">
+
+                                <i data-lucide="clipboard-list"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Coaching environment tags. -->
+
+                        <div class="career-skills">
+
+                            <span>Women's Football</span>
+                            <span>Team Management</span>
+                            <span>Football Coaching</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CAREER 2: GRESLEY ROVERS LADIES
+                =========================================== -->
+
+                <article class="timeline-item">
+
+                    <div class="timeline-content">
+
+                        <div class="coaching-role-header">
+
+                            <div class="coaching-role-text">
+
+                                <p class="career-date">
+                                    2023 – 2024
+                                </p>
+
+                                <h3>Manager</h3>
+
+                                <h4>
+                                    Gresley Rovers Ladies
+                                </h4>
+
+                            </div>
+
+                            <div class="coaching-role-icon">
+
+                                <i data-lucide="clipboard-list"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="career-skills">
+
+                            <span>Women's Football</span>
+                            <span>Team Management</span>
+                            <span>Football Coaching</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CAREER 3: EAST LEAKE BANTAMS
+                =========================================== -->
+
+                <article class="timeline-item">
+
+                    <div class="timeline-content">
+
+                        <div class="coaching-role-header">
+
+                            <div class="coaching-role-text">
+
+                                <p class="career-date">
+                                    2018 – 2019
+                                </p>
+
+                                <h3>Manager</h3>
+
+                                <h4>
+                                    East Leake Bantams U14s
+                                </h4>
+
+                            </div>
+
+                            <div class="coaching-role-icon">
+
+                                <i data-lucide="users"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="career-skills">
+
+                            <span>Youth Football</span>
+                            <span>Grassroots Football</span>
+                            <span>Team Management</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CAREER 4: MASTERCLASS SPORTS TOURS
+                =========================================== -->
+
+                <article class="timeline-item">
+
+                    <div class="timeline-content">
+
+                        <div class="coaching-role-header">
+
+                            <div class="coaching-role-text">
+
+                                <p class="career-date">
+                                    2016 – 2018
+                                </p>
+
+                                <h3>Football Coach</h3>
+
+                                <h4>
+                                    Masterclass Sports Tours
+                                </h4>
+
+                            </div>
+
+                            <div class="coaching-role-icon">
+
+                                <i data-lucide="plane"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="career-skills">
+
+                            <span>Football Coaching</span>
+                            <span>Sports Tours</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CAREER 5: NOTTINGHAM UNIVERSITY
+                =========================================== -->
+
+                <article class="timeline-item">
+
+                    <div class="timeline-content">
+
+                        <div class="coaching-role-header">
+
+                            <div class="coaching-role-text">
+
+                                <p class="career-date">
+                                    2011 – 2014
+                                </p>
+
+                                <h3>Manager</h3>
+
+                                <h4>
+                                    Nottingham University Men's
+                                </h4>
+
+                            </div>
+
+                            <div class="coaching-role-icon">
+
+                                <i data-lucide="graduation-cap"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="career-skills">
+
+                            <span>Men's Football</span>
+                            <span>University Football</span>
+                            <span>Team Management</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CAREER 6: NOTTS COUNTY FC
+                =========================================== -->
+
+                <article class="timeline-item">
+
+                    <div class="timeline-content">
+
+                        <div class="coaching-role-header">
+
+                            <div class="coaching-role-text">
+
+                                <p class="career-date">
+                                    2009 – 2011
+                                </p>
+
+                                <h3>Sports Coach</h3>
+
+                                <h4>Notts County FC</h4>
+
+                            </div>
+
+                            <div class="coaching-role-icon">
+
+                                <i data-lucide="activity"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="career-skills">
+
+                            <span>Sports Coaching</span>
+                            <span>Sports Development</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CAREER 7: NOTTINGHAM FOREST LADIES
+                =========================================== -->
+
+                <article class="timeline-item">
+
+                    <div class="timeline-content">
+
+                        <div class="coaching-role-header">
+
+                            <div class="coaching-role-text">
+
+                                <p class="career-date">
+                                    2004 – 2006
+                                </p>
+
+                                <h3>Ladies Coach</h3>
+
+                                <h4>
+                                    Nottingham Forest Ladies
+                                </h4>
+
+                            </div>
+
+                            <div class="coaching-role-icon">
+
+                                <i data-lucide="users"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="career-skills">
+
+                            <span>Women's Football</span>
+                            <span>Football Coaching</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CAREER 8: NOTTINGHAM FOREST
+                =========================================== -->
+
+                <article class="timeline-item">
+
+                    <div class="timeline-content">
+
+                        <div class="coaching-role-header">
+
+                            <div class="coaching-role-text">
+
+                                <p class="career-date">
+                                    2002 – 2004
+                                </p>
+
+                                <h3>Community Coach</h3>
+
+                                <h4>Nottingham Forest</h4>
+
+                            </div>
+
+                            <div class="coaching-role-icon">
+
+                                <i data-lucide="handshake"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                        </div>
+
+                        <div class="career-skills">
+
+                            <span>Community Football</span>
+                            <span>Community Coaching</span>
+                            <span>Sports Development</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 10: SPORTS AND COACHING QUALIFICATIONS
+
+             Displays my football coaching, sports development,
+             nutrition and personal training qualifications.
+
+             Qualifications with unknown dates display a dash
+             until the correct dates can be confirmed.
+        =================================================== -->
+
+        <section class="coaching-section">
+
+            <p class="section-label">
+                05 / Professional Development
+            </p>
+
+            <h2>Sports &amp; Coaching Qualifications</h2>
+
+            <p>
+                Throughout my coaching journey, I have
+                continued to develop my knowledge through
+                qualifications in football coaching, sports
+                development, nutrition and personal training.
+            </p>
+
+            <div class="coaching-card-grid">
+
+
+                <!-- FA YOUTH AWARD -->
+
+                <article class="coaching-card
+                                coaching-qualification">
+
+                    <i data-lucide="award"
+                       aria-hidden="true"></i>
+
+                    <p class="coaching-year">
+                        2013
+                    </p>
+
+                    <h3>FA Youth Award</h3>
+
+                </article>
+
+
+                <!-- UEFA C LICENCE -->
+
+                <article class="coaching-card
+                                coaching-qualification">
+
+                    <i data-lucide="award"
+                       aria-hidden="true"></i>
+
+                    <p class="coaching-year">
+                        2009
+                    </p>
+
+                    <h3>UEFA C Licence</h3>
+
+                </article>
+
+
+                <!-- NVQ LEVEL 2 ACTIVITY LEADER -->
+
+                <article class="coaching-card
+                                coaching-qualification">
+
+                    <i data-lucide="graduation-cap"
+                       aria-hidden="true"></i>
+
+                    <p class="coaching-year">
+                        2003
+                    </p>
+
+                    <h3>
+                        NVQ Level 2 Activity Leader
+                    </h3>
+
+                </article>
+
+
+                <!-- NVQ LEVEL 2 COACHING -->
+
+                <article class="coaching-card
+                                coaching-qualification">
+
+                    <i data-lucide="graduation-cap"
+                       aria-hidden="true"></i>
+
+                    <p class="coaching-year">
+                        2002
+                    </p>
+
+                    <h3>NVQ Level 2 Coaching</h3>
+
+                </article>
+
+
+                <!-- NVQ LEVEL 2 NUTRITION -->
+
+                <article class="coaching-card
+                                coaching-qualification">
+
+                    <i data-lucide="apple"
+                       aria-hidden="true"></i>
+
+                    <!-- Qualification date to be confirmed. -->
+
+                    <p class="coaching-year">
+                        -
+                    </p>
+
+                    <h3>NVQ Level 2 Nutrition</h3>
+
+                </article>
+
+
+                <!-- YMCA PERSONAL TRAINERS AWARD -->
+
+                <article class="coaching-card
+                                coaching-qualification">
+
+                    <i data-lucide="dumbbell"
+                       aria-hidden="true"></i>
+
+                    <!-- Qualification date to be confirmed. -->
+
+                    <p class="coaching-year">
+                        -
+                    </p>
+
+                    <h3>YMCA Personal Trainers Award</h3>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 11: TACTICAL PHILOSOPHY
+
+             Introduces areas of tactical development
+             and football coaching interests.
+
+             Individual formations and tactical diagrams
+             can be added in future development lessons.
+        =================================================== -->
+
+        <section class="coaching-section">
+
+            <p class="section-label">
+                06 / Tactical Development
+            </p>
+
+            <h2>My Tactical Philosophy</h2>
+
+            <p>
+                Football is a constantly evolving game.
+                I am interested in developing players who
+                understand different tactical situations,
+                recognise opportunities and adapt to the
+                challenges they face during a match.
+            </p>
+
+            <div class="coaching-card-grid">
+
+
+                <!-- PRESSING -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="target"
+                       aria-hidden="true"></i>
+
+                    <h3>Pressing</h3>
+
+                    <p>
+                        Developing an understanding of
+                        pressing triggers, collective movement,
+                        defensive organisation and opportunities
+                        to regain possession.
+                    </p>
+
+                </article>
+
+
+                <!-- POSSESSION -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="network"
+                       aria-hidden="true"></i>
+
+                    <h3>Possession</h3>
+
+                    <p>
+                        Encouraging intelligent movement,
+                        supporting angles, effective passing
+                        and confidence when retaining
+                        possession of the football.
+                    </p>
+
+                </article>
+
+
+                <!-- COMBINATION PLAY -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="git-merge"
+                       aria-hidden="true"></i>
+
+                    <h3>Combination Play</h3>
+
+                    <p>
+                        Developing relationships between
+                        players through quick combinations,
+                        supporting movement and creating
+                        opportunities to progress forward.
+                    </p>
+
+                </article>
+
+
+                <!-- ATTACKING PLAY -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="goal"
+                       aria-hidden="true"></i>
+
+                    <h3>Attacking &amp; Finishing</h3>
+
+                    <p>
+                        Creating opportunities through
+                        intelligent movement, finding pockets
+                        of space, decision-making and
+                        effective finishing.
+                    </p>
+
+                </article>
+
+
+                <!-- DEFENSIVE ORGANISATION -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="shield"
+                       aria-hidden="true"></i>
+
+                    <h3>Defensive Organisation</h3>
+
+                    <p>
+                        Developing an understanding of
+                        defensive positioning, compactness,
+                        communication, individual responsibilities
+                        and collective organisation.
+                    </p>
+
+                </article>
+
+
+                <!-- TRANSITIONS -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="arrow-left-right"
+                       aria-hidden="true"></i>
+
+                    <h3>Transitions</h3>
+
+                    <p>
+                        Recognising changes in possession
+                        and developing the ability to react
+                        effectively when transitioning between
+                        attacking and defending.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 12: FOOTBALL DATA AND PERFORMANCE ANALYSIS
+
+             Combines my professional data engineering
+             background with my passion for football.
+
+             Future developments may include interactive
+             dashboards and football analysis applications.
+        =================================================== -->
+
+        <section class="coaching-section">
+
+            <p class="section-label">
+                07 / Football Intelligence
+            </p>
+
+            <h2>Football Data &amp; Performance Analysis</h2>
+
+            <p>
+                My professional experience in data engineering
+                and analytics allows me to explore football
+                from both a coaching and analytical perspective.
+            </p>
+
+            <p>
+                I am particularly interested in how data
+                can support coaching decisions, identify
+                patterns in performance and provide meaningful
+                insights into individual and collective
+                development.
+            </p>
+
+            <div class="coaching-card-grid">
+
+
+                <!-- PLAYER STATISTICS -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="chart-no-axes-column"
+                       aria-hidden="true"></i>
+
+                    <h3>Player Statistics</h3>
+
+                    <p>
+                        Exploring individual player statistics
+                        including appearances, goals, assists
+                        and other performance indicators.
+                    </p>
+
+                </article>
+
+
+                <!-- TEAM PERFORMANCE -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="chart-line"
+                       aria-hidden="true"></i>
+
+                    <h3>Team Performance</h3>
+
+                    <p>
+                        Identifying trends across matches,
+                        results, team performance and
+                        development throughout a season.
+                    </p>
+
+                </article>
+
+
+                <!-- PERFORMANCE DASHBOARDS -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="layout-dashboard"
+                       aria-hidden="true"></i>
+
+                    <h3>Performance Dashboards</h3>
+
+                    <p>
+                        Exploring interactive dashboards
+                        that transform football statistics
+                        into meaningful and accessible
+                        information.
+                    </p>
+
+                </article>
+
+
+                <!-- OPPOSITION ANALYSIS -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="search"
+                       aria-hidden="true"></i>
+
+                    <h3>Opposition Analysis</h3>
+
+                    <p>
+                        Exploring opposition strengths,
+                        weaknesses, tactical patterns
+                        and potential opportunities.
+                    </p>
+
+                </article>
+
+
+                <!-- DATA ENGINEERING -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="database"
+                       aria-hidden="true"></i>
+
+                    <h3>Football Data Engineering</h3>
+
+                    <p>
+                        Combining databases, data pipelines
+                        and analytical tools to organise
+                        and transform football information.
+                    </p>
+
+                </article>
+
+
+                <!-- ARTIFICIAL INTELLIGENCE -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="brain-circuit"
+                       aria-hidden="true"></i>
+
+                    <h3>AI &amp; Machine Learning</h3>
+
+                    <p>
+                        Exploring the potential applications
+                        of artificial intelligence and machine
+                        learning within football analysis
+                        and performance development.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 13: TRAINING SESSION LIBRARY
+
+             This section will be developed into a collection
+             of football coaching sessions.
+
+             Future sessions may contain:
+             - Session objectives
+             - Number of players
+             - Equipment requirements
+             - Pitch dimensions
+             - Session timings
+             - Coaching diagrams
+             - Coaching points
+             - Progressions and regressions
+        =================================================== -->
+
+        <section class="coaching-section">
+
+            <p class="section-label">
+                08 / Training &amp; Development
+            </p>
+
+            <h2>Training Session Library</h2>
+
+            <p>
+                A collection of football coaching sessions
+                and practices designed to support individual
+                and collective player development.
+            </p>
+
+            <div class="coaching-card-grid">
+
+
+                <!-- PRESSING SESSIONS -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="target"
+                       aria-hidden="true"></i>
+
+                    <h3>Pressing Sessions</h3>
+
+                    <p>
+                        Collective pressing, pressing triggers
+                        and regaining possession.
+                    </p>
+
+                </article>
+
+
+                <!-- POSSESSION SESSIONS -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="network"
+                       aria-hidden="true"></i>
+
+                    <h3>Possession Sessions</h3>
+
+                    <p>
+                        Passing, movement, supporting angles
+                        and retaining possession.
+                    </p>
+
+                </article>
+
+
+                <!-- FINISHING SESSIONS -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="goal"
+                       aria-hidden="true"></i>
+
+                    <h3>Finishing Sessions</h3>
+
+                    <p>
+                        Attacking movement, creating chances
+                        and finishing opportunities.
+                    </p>
+
+                </article>
+
+
+                <!-- COMBINATION PLAY SESSIONS -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="git-merge"
+                       aria-hidden="true"></i>
+
+                    <h3>Combination Play</h3>
+
+                    <p>
+                        Developing player relationships
+                        through movement and passing combinations.
+                    </p>
+
+                </article>
+
+
+                <!-- DEFENDING SESSIONS -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="shield"
+                       aria-hidden="true"></i>
+
+                    <h3>Defending Sessions</h3>
+
+                    <p>
+                        Individual defending, defensive units
+                        and collective organisation.
+                    </p>
+
+                </article>
+
+
+                <!-- SMALL-SIDED GAMES -->
+
+                <article class="coaching-card">
+
+                    <i data-lucide="users"
+                       aria-hidden="true"></i>
+
+                    <h3>Small-Sided Games</h3>
+
+                    <p>
+                        Game-related practices designed to
+                        develop decision-making and football
+                        understanding.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- Future training session library status. -->
+
+            <div class="coaching-future-panel">
+
+                <i data-lucide="notebook-pen"
+                   aria-hidden="true"></i>
+
+                <h3>Coaching Session Resources</h3>
+
+                <p>
+                    Individual training sessions, coaching
+                    diagrams, session plans and downloadable
+                    resources will be added as this section
+                    develops.
+                </p>
+
+                <span class="coaching-development-status">
+                    In Development
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 14: COACHING ACHIEVEMENTS
+
+             Reserved for confirmed coaching achievements,
+             trophies, promotions and memorable milestones.
+        =================================================== -->
+
+        <section class="coaching-section">
+
+            <p class="section-label">
+                09 / Coaching Milestones
+            </p>
+
+            <h2>Coaching Achievements</h2>
+
+            <div class="coaching-future-panel">
+
+                <i data-lucide="trophy"
+                   aria-hidden="true"></i>
+
+                <h3>My Coaching Milestones</h3>
+
+                <p>
+                    A dedicated section to document memorable
+                    moments, achievements and milestones
+                    throughout my football coaching journey.
+                </p>
+
+                <span class="coaching-development-status">
+                    In Development
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 15: COACHING GALLERY
+
+             Reserved for photographs from my football
+             coaching journey.
+
+             Images will eventually be stored within
+             the images/football folder.
+        =================================================== -->
+
+        <section class="coaching-section">
+
+            <p class="section-label">
+                10 / Football Memories
+            </p>
+
+            <h2>My Coaching Gallery</h2>
+
+            <div class="coaching-future-panel">
+
+                <i data-lucide="images"
+                   aria-hidden="true"></i>
+
+                <h3>Football Through the Years</h3>
+
+                <p>
+                    A collection of photographs and memories
+                    from the teams, players and football
+                    environments that have formed part of
+                    my coaching journey.
+                </p>
+
+                <span class="coaching-development-status">
+                    In Development
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================================
+         SECTION 16: WEBSITE FOOTER
+
+         Reuses the shared website footer styling.
+    ======================================================= -->
+
+    <footer class="site-footer">
+
+        <h3>Tony Aplin</h3>
+
+        <p>
+            Data | Football | Golf | Development
+        </p>
+
+        <p>
+            &copy; 2026 Tony Aplin. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- ======================================================
+         SECTION 17: INITIALISE LUCIDE ICONS
+
+         Finds all elements containing data-lucide attributes
+         and converts them into scalable SVG outline icons.
+
+         The condition checks that the library has loaded
+         successfully before attempting to create the icons.
+    ======================================================= -->
+
+    <script>
+
+        if (typeof lucide !== "undefined") {
+
+            lucide.createIcons();
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+
+<!-- ==========================================================
+     END OF FOOTBALL COACHING PAGE
+========================================================== -->

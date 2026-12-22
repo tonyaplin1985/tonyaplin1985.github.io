@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+
+<!-- Tells the browser that this is an HTML5 document -->
+<html lang="en">
+
+<!-- ==================================================
+     SECTION 1: DOCUMENT SETTINGS
+     Information used by the browser.
+     This section is not displayed on the website.
+=================================================== -->
+
+<head>
+
+    <!-- Allows the browser to display text and special characters -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the website responsive on mobiles and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- The name displayed in the browser tab -->
+    <title>Tony Aplin | Personal Website</title>
+
+    <!-- Connects this HTML file to our external CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<!-- ==================================================
+     SECTION 2: WEBSITE BODY
+     Everything visible on the website goes inside the body.
+=================================================== -->
+
+<body>
+
+    <!-- ==================================================
+         SECTION 3: WEBSITE HEADER
+         Contains my name, profile photograph and navigation.
+    =================================================== -->
+
+    <header class="site-header">
+
+        <!--
+            This container groups the header text and photograph.
+            CSS Flexbox positions the text on the left
+            and the photograph on the right.
+        -->
+
+        <div class="header-content">
+
+            <!-- Container for the text on the left of the header -->
+            <div class="header-text">
+
+                <!-- Main website heading -->
+                <h1>Tony Aplin</h1>
+
+                <!-- Website subtitle -->
+                <p>Personal Website</p>
+
+            </div>
+            <!-- End of header-text container -->
+
+
+            <!--
+                Profile photograph on the right of the header.
+
+                src = location of the image.
+                alt = description of the image.
+                class = connects the image to its CSS styling.
+            -->
+
+            <img src="images/profile/header-main.png"
+                 alt="Tony Aplin"
+                 class="profile-image">
+
+        </div>
+        <!-- End of header-content container -->
+
+
+        <!-- ==================================================
+             SECTION 4: MAIN NAVIGATION MENU
+             Allows visitors to move between website pages.
+        =================================================== -->
+
+        <nav class="main-navigation" aria-label="Main navigation">
+
+            <!--
+                href specifies which page the link opens.
+                The active class highlights the current page.
+                aria-current identifies the current page
+                for assistive technology.
+            -->
+
+<!-- Home page with house icon -->
+            <a href="index.html" class="active" aria-current="page">
+                <span class="nav-icon" aria-hidden="true">🏠</span>
+                Home
+            </a>
+<!-- Work page with briefcase icon -->
+            <a href="pages/work.html">
+                <span class="nav-icon" aria-hidden="true">💼</span>
+                Work
+            </a>
+<!-- FootballCoaching page with football icon -->
+            <a href="pages/football-coaching.html">
+                <span class="nav-icon" aria-hidden="true">⚽</span>
+                Football Coaching
+            </a>
+<!-- Skegness Masters page with golf icon -->
+            <a href="pages/skegness-masters.html">
+                <span class="nav-icon" aria-hidden="true">⛳</span>
+                Skegness Masters
+<!-- Projects page with data chart icon -->
+            <a href="pages/projects.html">
+                <span class="nav-icon" aria-hidden="true">📊</span>
+                Projects
+            </a>
+
+        </nav>
+        <!-- End of main navigation -->
+
+    </header>
+    <!-- End of website header -->
+
+
+    <!-- ==================================================
+         SECTION 5: MAIN WEBSITE CONTENT
+         Contains the primary content of the home page.
+    =================================================== -->
+
+    <main>
+
+        <!-- ==================================================
+             SECTION 6: ABOUT ME
+             Photograph on the left and personal write-up
+             on the right.
+        =================================================== -->
+
+        <section class="about-me">
+
+            <!--
+                Second photograph.
+                This is separate from the header photograph.
+            -->
+
+            <img src="images/profile/about-me.png"
+                 alt="About Tony Aplin"
+                 class="about-image">
+
+
+            <!-- Container for the About Me headings and paragraphs -->
+
+            <div class="about-text">
+
+                <!-- Main heading for this section -->
+                <h2>About Me</h2>
+
+                <!-- Introduction heading -->
+                <h3>Hello, I'm Tony Aplin.</h3>
+
+                <!-- Professional background -->
+                <p>
+                    I am a Data Engineer and Analyst with a passion
+                    for technology, problem-solving and continuous
+                    development.
+                </p>
+
+                <!-- Personal interests -->
+                <p>
+                    Outside of my professional career, I am a proud dad and incredibly fortunate to have a wonderful, 
+                    supportive partner who encourages me to pursue my passions, ambitions and aspirations in life. 
+                    My family is a huge part of who I am. I have a genuine passion for football coaching I also enjoy playing golf, 
+                    spending time with friends and embracing the challenges that the sport brings. I enjoy developing my own personal projects, exploring new technologies 
+                    and finding creative ways to combine my passion for data with my everyday interests. I am always looking for 
+                    opportunities to learn, grow and challenge myself, whilst appreciating the people who support me along the way.
+                </p>
+
+                <!-- Purpose of my website -->
+                <p>
+                    I have created this website to bring together
+                    my professional career, personal interests,
+                    achievements and development journey.
+                </p>
+
+            </div>
+            <!-- End of about-text container -->
+
+        </section>
+        <!-- End of About Me section -->
+
+
+        <!-- ==================================================
+             SECTION 7: EXPLORE MY WEBSITE
+             Contains the four clickable navigation cards.
+        =================================================== -->
+
+        <section class="explore-section">
+
+            <!-- Heading displayed above the four cards -->
+            <h2>Explore my website</h2>
+
+            <!--
+                The card-container uses CSS Grid.
+
+                All four cards must sit inside this same
+                container so they can be arranged together.
+            -->
+
+            <nav class="card-container"
+                 aria-label="Explore website sections">
+
+
+                <!-- ==========================================
+                     CARD 1: WORK
+                =========================================== -->
+
+                <!-- The entire card is a clickable link -->
+                <a href="pages/work.html" class="website-card">
+
+                    <!-- Card photograph -->
+                    <img src="images/profile/data-engineering-main.png"
+                         alt="My work">
+
+                    <!-- Container for the card text -->
+                    <div class="card-content">
+
+                        <h3>Work</h3>
+
+                        <p>
+                            My career, data engineering and analytics.
+                        </p>
+
+                    </div>
+
+                </a>
+                <!-- End of Work card -->
+
+
+                <!-- ==========================================
+                     CARD 2: FOOTBALL COACHING
+                =========================================== -->
+
+                <a href="pages/football-coaching.html"
+                   class="website-card">
+
+                    <img src="images/profile/football-main.png"
+                         alt="Football Coaching">
+
+                    <div class="card-content">
+
+                        <h3>Football Coaching</h3>
+
+                        <p>
+                            My career, coaching and player development.
+                        </p>
+
+                    </div>
+
+                </a>
+                <!-- End of Football Coaching card -->
+
+
+                <!-- ==========================================
+                     CARD 3: SKEGNESS MASTERS
+                =========================================== -->
+
+                <a href="pages/skegness-masters.html"
+                   class="website-card">
+
+                    <img src="images/profile/skegness-masters-main.png"
+                         alt="Skegness Masters">
+
+                    <div class="card-content">
+
+                        <h3>Skegness Masters</h3>
+
+                        <p>
+                            My passion for golf and collecting and
+                            analysing data from our golf weekends.
+                        </p>
+
+                    </div>
+
+                </a>
+                <!-- End of Skegness Masters card -->
+
+
+                <!-- ==========================================
+                     CARD 4: PROJECTS
+                =========================================== -->
+
+                <a href="pages/projects.html"
+                   class="website-card">
+
+                    <img src="images/profile/projects-main.png"
+                         alt="Projects">
+
+                    <div class="card-content">
+
+                        <h3>Projects</h3>
+
+                        <p>
+                            Personal projects I have developed to
+                            expand my skills across various technologies.
+                        </p>
+
+                    </div>
+
+                </a>
+                <!-- End of Projects card -->
+
+            </nav>
+            <!-- End of card-container -->
+
+        </section>
+        <!-- End of Explore My Website section -->
+
+    </main>
+    <!-- End of main website content -->
+
+
+    <!-- ==================================================
+         SECTION 8: WEBSITE FOOTER
+         Contains information displayed at the bottom
+         of the website.
+    =================================================== -->
+
+    <footer class="site-footer">
+
+        <!-- Footer heading -->
+        <h3>Tony Aplin</h3>
+
+        <!-- Summary of my interests -->
+        <p>Data | Football | Golf | Development</p>
+
+        <!-- &copy; displays the copyright symbol -->
+        <p>&copy; 2026 Tony Aplin. All rights reserved.</p>
+
+    </footer>
+    <!-- End of website footer -->
+
+</body>
+<!-- End of all visible website content -->
+
+</html>
+<!-- End of HTML document -->

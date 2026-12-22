@@ -1,0 +1,38 @@
+
+# ==========================================================
+# PERSONAL WEBSITE - GIT IGNORE
+# ==========================================================
+
+# 1. Private database credentials
+.env
+.env.*
+!.env.example
+
+# 2. Python virtual environment
+.venv/
+venv/
+
+# 3. Python cache files
+__pycache__/
+*.pyc
+
+# 4. Jupyter Notebook files
+*.ipynb
+.ipynb_checkpoints/
+
+# 5. Visual Studio Code settings
+.vscode/
+
+# 6. Temporary system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 7. Database backup files
+*.sql
+*.dump
+*.backup
+
+/pages/app.py
+
+/pages/app.py

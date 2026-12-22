@@ -1,0 +1,1525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- ==========================================================
+     TONY APLIN - PROFESSIONAL WORK PAGE
+
+     File: pages/work.html
+
+     CONTENTS
+     ----------------------------------------------------------
+     SECTION 1   - Website configuration
+     SECTION 1.1 - Lucide icon library
+     SECTION 1.2 - Technology card styling
+     SECTION 2   - Website body
+     SECTION 3   - Website header
+     SECTION 4   - Main navigation
+     SECTION 5   - Main page content
+     SECTION 6   - Professional profile
+     SECTION 7   - Technical skills and technologies
+     SECTION 8   - Professional career timeline
+     SECTION 9   - Qualifications and certifications
+     SECTION 10  - Professional achievements
+     SECTION 11  - Website footer
+     SECTION 12  - Initialise Lucide icons
+========================================================== -->
+
+
+<!-- ==========================================================
+     SECTION 1: WEBSITE CONFIGURATION
+========================================================== -->
+
+<head>
+
+    <!-- Supports standard characters and emoji icons. -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the website responsive on mobile devices. -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Description used by search engines. -->
+    <meta name="description"
+          content="Tony Aplin - Data Engineer and Analyst.
+          Professional experience, technical skills,
+          qualifications and career development.">
+
+    <!-- Title displayed in the browser tab. -->
+    <title>Tony Aplin | Work</title>
+
+    <!--
+        Connects this page to the shared website stylesheet.
+
+        ../ moves backwards out of the pages folder.
+    -->
+    <link rel="stylesheet" href="../style.css">
+
+
+    <!-- ======================================================
+         SECTION 1.1: LUCIDE ICON LIBRARY
+
+         Loads scalable outline icons.
+
+         Removes the requirement to download individual
+         PNG images for each technology.
+    ======================================================= -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+
+    <!-- ======================================================
+         SECTION 1.2: TECHNOLOGY CARD STYLING
+
+         This styling applies to the new technology cards.
+
+         It uses the existing website colour variables
+         to maintain the dark metallic blue and red theme.
+
+         These styles can be moved into style.css later.
+    ======================================================= -->
+
+    <style>
+
+        /* ==================================================
+           SECTION 1.2.1: TECHNOLOGY GRID
+        ================================================== */
+
+        .technology-grid {
+
+            /* Activates CSS Grid. */
+            display: grid;
+
+            /* Creates three equally sized columns. */
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+
+            /* Creates spacing between the cards. */
+            gap: 12px;
+
+            /* Creates spacing above the grid. */
+            margin-top: 15px;
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.2: INDIVIDUAL TECHNOLOGY CARDS
+        ================================================== */
+
+        .technology-card {
+
+            /* Applies the dark metallic background. */
+            background-color: var(--card-colour, #162633);
+
+            /* Adds a subtle metallic blue border. */
+            border: 1px solid var(--border-colour, #334b60);
+
+            /* Rounds the card corners. */
+            border-radius: 10px;
+
+            /* Creates space inside the card. */
+            padding: 20px;
+
+            /* Sets the minimum card height. */
+            min-height: 120px;
+
+            /* Prevents horizontal overflow. */
+            min-width: 0;
+
+            /* Allows long technology names to wrap. */
+            overflow-wrap: break-word;
+
+            /* Activates Flexbox inside the card. */
+            display: flex;
+
+            /* Positions the icon above the text. */
+            flex-direction: column;
+
+            /* Horizontally centres the content. */
+            align-items: center;
+
+            /* Vertically centres the content. */
+            justify-content: center;
+
+            /* Centres the technology name. */
+            text-align: center;
+
+            /* Creates space between the icon and text. */
+            gap: 12px;
+
+            /* Adds a subtle shadow. */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+            /* Smoothly animates the hover effects. */
+            transition:
+                transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.3: LUCIDE OUTLINE ICONS
+        ================================================== */
+
+        .technology-card svg {
+
+            /* Sets the icon width. */
+            width: 36px;
+
+            /* Sets the icon height. */
+            height: 36px;
+
+            /* Applies the steel-blue website colour. */
+            color: var(--heading-colour, #8fb3ce);
+
+            /* Controls the icon outline thickness. */
+            stroke-width: 1.8;
+
+            /* Prevents the icon from shrinking. */
+            flex-shrink: 0;
+
+            /* Smoothly animates icon changes. */
+            transition:
+                color 0.3s ease,
+                transform 0.3s ease,
+                filter 0.3s ease;
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.4: TECHNOLOGY CARD HEADINGS
+        ================================================== */
+
+        .technology-card h3 {
+
+            /* Applies the main website text colour. */
+            color: var(--text-colour, #e2e8f0);
+
+            /* Sets the technology name size. */
+            font-size: 17px;
+
+            /* Creates a clean professional font weight. */
+            font-weight: 500;
+
+            /* Improves readability of longer names. */
+            line-height: 1.4;
+
+            /* Removes unnecessary heading spacing. */
+            margin: 0;
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.5: TECHNOLOGY CARD HOVER EFFECTS
+        ================================================== */
+
+        .technology-card:hover {
+
+            /* Raises the card slightly. */
+            transform: translateY(-4px);
+
+            /* Changes the border colour to red. */
+            border-color: var(--accent-colour, #e63946);
+
+            /* Creates the red lighting effect. */
+            box-shadow: 0 0 20px
+                var(--red-glow, rgba(230, 57, 70, 0.25));
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.6: TECHNOLOGY ICON HOVER EFFECTS
+        ================================================== */
+
+        .technology-card:hover svg {
+
+            /* Changes the icon colour to red. */
+            color: var(--accent-colour, #e63946);
+
+            /* Slightly enlarges the icon. */
+            transform: scale(1.1);
+
+            /* Adds a red glow around the icon. */
+            filter: drop-shadow(
+                0 0 8px
+                var(--red-glow, rgba(230, 57, 70, 0.25))
+            );
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.7: LEARNING STATUS
+        ================================================== */
+
+        .technology-card .learning-status {
+
+            /* Allows padding around the status text. */
+            display: inline-block;
+
+            /* Applies a subtle metallic blue background. */
+            background-color:
+                var(--blue-glow, rgba(143, 179, 206, 0.15));
+
+            /* Applies the steel-blue text colour. */
+            color: var(--heading-colour, #8fb3ce);
+
+            /* Adds a matching border. */
+            border: 1px solid
+                var(--heading-colour, #8fb3ce);
+
+            /* Rounds the corners. */
+            border-radius: 6px;
+
+            /* Creates internal spacing. */
+            padding: 6px 12px;
+
+            /* Sets the text size. */
+            font-size: 12px;
+
+            /* Makes the text bold. */
+            font-weight: bold;
+
+            /* Removes unnecessary spacing. */
+            margin-top: 0;
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.8: TABLET RESPONSIVE DESIGN
+        ================================================== */
+
+        @media (max-width: 900px) {
+
+            .technology-grid {
+
+                /* Displays two cards per row. */
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+
+            }
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.9: MOBILE RESPONSIVE DESIGN
+        ================================================== */
+
+        @media (max-width: 600px) {
+
+            .technology-card {
+
+                /* Reduces card padding. */
+                padding: 15px;
+
+                /* Reduces the minimum card height. */
+                min-height: 110px;
+
+            }
+
+            .technology-card svg {
+
+                /* Reduces the icon size. */
+                width: 30px;
+                height: 30px;
+
+            }
+
+            .technology-card h3 {
+
+                /* Reduces the technology name size. */
+                font-size: 14px;
+
+            }
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.10: SMALL MOBILE DEVICES
+        ================================================== */
+
+        @media (max-width: 380px) {
+
+            .technology-grid {
+
+                /* Displays one card per row. */
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+
+        /* ==================================================
+           SECTION 1.2.11: ACCESSIBILITY
+
+           Respects visitors who prefer reduced animations.
+        ================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .technology-card,
+            .technology-card svg {
+
+                /* Disables animated transitions. */
+                transition: none;
+
+            }
+
+            .technology-card:hover,
+            .technology-card:hover svg {
+
+                /* Prevents movement and scaling. */
+                transform: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<!-- ==========================================================
+     SECTION 2: WEBSITE BODY
+========================================================== -->
+
+<body>
+
+
+    <!-- ======================================================
+         SECTION 3: WEBSITE HEADER
+
+         Reuses the existing homepage header styling.
+    ======================================================= -->
+
+    <header class="site-header">
+
+        <div class="header-content">
+
+            <!-- My name and professional subtitle. -->
+            <div class="header-text">
+
+                <h1>Tony Aplin</h1>
+
+                <p>Data Engineer &amp; Analyst</p>
+
+            </div>
+
+            <!-- Circular profile photograph. -->
+            <img src="../images/profile/header-main.png"
+                 alt="Tony Aplin"
+                 class="profile-image">
+
+        </div>
+
+
+        <!-- ==================================================
+             SECTION 4: MAIN NAVIGATION
+
+             Highlights Work as the current page.
+        =================================================== -->
+
+        <nav class="main-navigation"
+             aria-label="Main navigation">
+
+            <!-- HOME PAGE -->
+
+            <a href="../index.html">
+
+                <span class="nav-icon"
+                      aria-hidden="true">🏠</span>
+
+                Home
+
+            </a>
+
+
+            <!-- WORK PAGE -->
+
+            <a href="work.html"
+               class="active"
+               aria-current="page">
+
+                <span class="nav-icon"
+                      aria-hidden="true">💼</span>
+
+                Work
+
+            </a>
+
+
+            <!-- FOOTBALL COACHING PAGE -->
+
+            <a href="football-coaching.html">
+
+                <span class="nav-icon"
+                      aria-hidden="true">⚽</span>
+
+                Football Coaching
+
+            </a>
+
+
+            <!-- SKEGNESS MASTERS PAGE -->
+
+            <a href="skegness-masters.html">
+
+                <span class="nav-icon"
+                      aria-hidden="true">⛳</span>
+
+                Skegness Masters
+
+            </a>
+
+
+            <!-- PROJECTS PAGE -->
+
+            <a href="projects.html">
+
+                <span class="nav-icon"
+                      aria-hidden="true">📊</span>
+
+                Projects
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ======================================================
+         SECTION 5: MAIN PAGE CONTENT
+    ======================================================= -->
+
+    <main class="work-page">
+
+
+        <!-- ==================================================
+             SECTION 6: PROFESSIONAL PROFILE
+        =================================================== -->
+
+        <section class="work-introduction">
+
+            <p class="section-label">
+                01 / Professional Profile
+            </p>
+
+            <h2>My Professional Journey</h2>
+
+            <h3>
+                Data Engineering | Analytics | Technology
+            </h3>
+
+            <p>
+                I am a results-driven Data Engineer and Analyst
+                with experience in designing, developing and
+                delivering scalable data solutions using
+                Microsoft Azure, Databricks, Power BI and the
+                Microsoft Power Platform.
+            </p>
+
+            <p>
+                My professional experience includes building
+                end-to-end data pipelines, developing ETL and
+                ELT processes, transforming large datasets
+                and creating interactive dashboards that
+                help stakeholders make informed decisions.
+            </p>
+
+            <p>
+                Throughout my career, I have developed a
+                combination of operational, analytical,
+                technical and leadership experience.
+                My journey has taken me through retail
+                management, sports coaching, learning and
+                development, project support, inventory
+                analysis and ultimately data engineering
+                and analytics.
+            </p>
+
+            <p>
+                I have a genuine passion for technology,
+                problem-solving and continuous improvement.
+                I enjoy exploring opportunities to improve
+                business processes, automate repetitive
+                tasks and develop solutions that provide
+                meaningful insights.
+            </p>
+
+            <p>
+                Continuous professional development is
+                important to me. Having completed my
+                Level 3 and Level 4 Data Fellowships,
+                I am continuing my development through
+                Level 6 Artificial Intelligence and
+                Machine Learning.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 7: TECHNICAL SKILLS AND TECHNOLOGIES
+
+             Displays my professional technologies using
+             Lucide outline icons.
+
+             Each card contains:
+             - A steel-blue outline icon
+             - The technology name
+             - Learning status where applicable
+
+             No individual technology images are required.
+        =================================================== -->
+
+        <section class="work-section">
+
+            <p class="section-label">
+                02 / Technical Capabilities
+            </p>
+
+            <h2>Technical Skills &amp; Technologies</h2>
+
+            <p>
+                A collection of technologies, platforms
+                and technical capabilities that form part
+                of my professional experience and
+                continuous development.
+            </p>
+
+
+            <!-- ==============================================
+                 SECTION 7.1: PROFESSIONAL TECHNOLOGIES
+            =============================================== -->
+
+            <h3 class="skills-category">
+                Professional Technologies
+            </h3>
+
+            <!-- Grid containing the technology cards. -->
+            <div class="technology-grid">
+
+
+                <!-- MICROSOFT AZURE -->
+
+                <article class="technology-card">
+
+                    <!-- Cloud outline icon. -->
+                    <i data-lucide="cloud"
+                       aria-hidden="true"></i>
+
+                    <h3>Microsoft Azure</h3>
+
+                </article>
+
+
+                <!-- DATABRICKS -->
+
+                <article class="technology-card">
+
+                    <!-- Data layers outline icon. -->
+                    <i data-lucide="layers"
+                       aria-hidden="true"></i>
+
+                    <h3>Databricks</h3>
+
+                </article>
+
+
+                <!-- POWER BI -->
+
+                <article class="technology-card">
+
+                    <!-- Bar chart outline icon. -->
+                    <i data-lucide="chart-no-axes-column"
+                       aria-hidden="true"></i>
+
+                    <h3>Power BI</h3>
+
+                </article>
+
+
+                <!-- POWER APPS -->
+
+                <article class="technology-card">
+
+                    <!-- Application window outline icon. -->
+                    <i data-lucide="app-window"
+                       aria-hidden="true"></i>
+
+                    <h3>Power Apps</h3>
+
+                </article>
+
+
+                <!-- POWER AUTOMATE -->
+
+                <article class="technology-card">
+
+                    <!-- Workflow outline icon. -->
+                    <i data-lucide="workflow"
+                       aria-hidden="true"></i>
+
+                    <h3>Power Automate</h3>
+
+                </article>
+
+
+                <!-- MICROSOFT EXCEL -->
+
+                <article class="technology-card">
+
+                    <!-- Spreadsheet outline icon. -->
+                    <i data-lucide="table"
+                       aria-hidden="true"></i>
+
+                    <h3>Microsoft Excel</h3>
+
+                </article>
+
+            </div>
+
+
+            <!-- ==============================================
+                 SECTION 7.2: DATA ENGINEERING AND ANALYTICS
+            =============================================== -->
+
+            <h3 class="skills-category">
+                Data Engineering &amp; Analytics
+            </h3>
+
+            <div class="technology-grid">
+
+
+                <!-- DATA ENGINEERING -->
+
+                <article class="technology-card">
+
+                    <!-- Database outline icon. -->
+                    <i data-lucide="database"
+                       aria-hidden="true"></i>
+
+                    <h3>Data Engineering</h3>
+
+                </article>
+
+
+                <!-- ETL AND ELT -->
+
+                <article class="technology-card">
+
+                    <!-- Data transfer outline icon. -->
+                    <i data-lucide="arrow-left-right"
+                       aria-hidden="true"></i>
+
+                    <h3>ETL / ELT</h3>
+
+                </article>
+
+
+                <!-- SQL -->
+
+                <article class="technology-card">
+
+                    <!-- Database query outline icon. -->
+                    <i data-lucide="database-zap"
+                       aria-hidden="true"></i>
+
+                    <h3>SQL</h3>
+
+                </article>
+
+            </div>
+
+
+            <!-- ==============================================
+                 SECTION 7.3: CONTINUOUS TECHNICAL DEVELOPMENT
+            =============================================== -->
+
+            <h3 class="skills-category">
+                Continuous Technical Development
+            </h3>
+
+            <div class="technology-grid">
+
+
+                <!-- PYTHON -->
+
+                <article class="technology-card">
+
+                    <!-- Programming outline icon. -->
+                    <i data-lucide="code-xml"
+                       aria-hidden="true"></i>
+
+                    <h3>Python</h3>
+
+                </article>
+
+
+                <!-- ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING -->
+
+                <article class="technology-card">
+
+                    <!-- Artificial intelligence outline icon. -->
+                    <i data-lucide="brain-circuit"
+                       aria-hidden="true"></i>
+
+                    <h3>AI &amp; Machine Learning</h3>
+
+                    <!-- Current learning status. -->
+                    <span class="learning-status">
+                        Level 6 - In Progress
+                    </span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 8: PROFESSIONAL CAREER TIMELINE
+
+             Displays my employment history in reverse
+             chronological order.
+
+             The details and summary elements provide
+             expandable responsibilities without JavaScript.
+        =================================================== -->
+
+        <section class="work-section">
+
+            <p class="section-label">
+                03 / Professional Experience
+            </p>
+
+            <h2>My Career Journey</h2>
+
+            <p>
+                My professional journey reflects my
+                commitment to continuous learning,
+                personal development and embracing
+                new challenges throughout my career.
+            </p>
+
+            <div class="career-timeline">
+
+
+                <!-- ==========================================
+                     CAREER 1: DATA ANALYST
+                =========================================== -->
+
+                <article class="timeline-item">
+
+                    <div class="timeline-content">
+
+                        <p class="career-date">
+                            2022 – Present
+                        </p>
+
+                        <h3>Data Analyst</h3>
+
+                        <h4>Marks &amp; Spencer</h4>
+
+                        <span class="current-role">
+                            Current Position
+                        </span>
+
+                        <p>
+                            Designing, developing and delivering
+                            scalable data solutions using
+                            Microsoft Azure, Databricks and
+                            the Microsoft Power Platform.
+                        </p>
+
+
+                        <!-- Expandable job responsibilities. -->
+
+                        <details class="career-details">
+
+                            <summary>
+                                Key Responsibilities
+                            </summary>
+
+                            <ul>
+
+                                <li>
+                                    Build and maintain data
+                                    pipelines using Azure
+                                    and Databricks.
+                                </li>
+
+                                <li>
+                                    Develop and manage ETL
+                                    and ELT processes to
+                                    integrate data from
+                                    multiple sources.
+                                </li>
+
+                                <li>
+                                    Develop interactive
+                                    dashboards using Power BI.
+                                </li>
+
+                                <li>
+                                    Create and maintain
+                                    Power Apps and
+                                    Power Automate flows.
+                                </li>
+
+                                <li>
+                                    Monitor data quality
+                                    and optimise database
+                                    performance.
+                                </li>
+
+                                <li>
+                                    Support database and
+                                    cloud migration activities.
+                                </li>
+
+                                <li>
+                                    Collaborate with
+                                    stakeholders to
+                                    gather insights.
+                                </li>
+
+                            </ul>
+
+                        </details>
+
+
+                        <!-- Technologies used within this role. -->
+
+                        <div class="career-skills">
+
+                            <span>Microsoft Azure</span>
+                            <span>Databricks</span>
+                            <span>Power BI</span>
+                            <span>Power Apps</span>
+                            <span>Power Automate</span>
+                            <span>ETL / ELT</span>
+                            <span>Data Engineering</span>
+                            <span>Data Analytics</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CAREER 2: ICQA TECHNICIAN
+                =========================================== -->
+
+                <article class="timeline-item">
+
+                    <div class="timeline-content">
+
+                        <p class="career-date">
+                            2018 – 2022
+                        </p>
+
+                        <h3>ICQA Technician</h3>
+
+                        <h4>Marks &amp; Spencer</h4>
+
+                        <p>
+                            Analysing inventory accuracy
+                            and stock quality, extracting
+                            data from multiple systems
+                            and sharing insights with
+                            stakeholders.
+                        </p>
+
+                        <details class="career-details">
+
+                            <summary>
+                                Key Responsibilities
+                            </summary>
+
+                            <ul>
+
+                                <li>
+                                    Extract and analyse
+                                    data from various systems.
+                                </li>
+
+                                <li>
+                                    Produce reports using
+                                    Microsoft Excel.
+                                </li>
+
+                                <li>
+                                    Conduct stock accuracy
+                                    and stock quality audits.
+                                </li>
+
+                                <li>
+                                    Share insights with
+                                    stakeholders to improve
+                                    stock accuracy and quality.
+                                </li>
+
+                            </ul>
+
+                        </details>
+
+                        <div class="career-skills">
+
+                            <span>Microsoft Excel</span>
+                            <span>Data Analysis</span>
+                            <span>Inventory Accuracy</span>
+                            <span>Data Quality</span>
+                            <span>Reporting</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CAREER 3: PROJECT ASSISTANT
+                =========================================== -->
+
+                <article class="timeline-item">
+
+                    <div class="timeline-content">
+
+                        <p class="career-date">
+                            2016 – 2018
+                        </p>
+
+                        <h3>Project Assistant</h3>
+
+                        <h4>Marks &amp; Spencer</h4>
+
+                        <p>
+                            Supporting project delivery
+                            through stakeholder communication,
+                            project timeline management,
+                            data analysis and system testing.
+                        </p>
+
+                        <details class="career-details">
+
+                            <summary>
+                                Key Responsibilities
+                            </summary>
+
+                            <ul>
+
+                                <li>
+                                    Manage project timelines
+                                    and monitor progress.
+                                </li>
+
+                                <li>
+                                    Ensure stakeholders
+                                    understand their actions
+                                    and responsibilities.
+                                </li>
+
+                                <li>
+                                    Gather data and share
+                                    insights on the success
+                                    of project changes.
+                                </li>
+
+                                <li>
+                                    Test functionality
+                                    across various systems.
+                                </li>
+
+                            </ul>
+
+                        </details>
+
+                        <div class="career-skills">
+
+                            <span>Project Support</span>
+                            <span>Stakeholder Communication</span>
+                            <span>System Testing</span>
+                            <span>Data Analysis</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CAREER 4: OPERATIONAL TRAINER
+                =========================================== -->
+
+                <article class="timeline-item">
+
+                    <div class="timeline-content">
+
+                        <p class="career-date">
+                            2013 – 2016
+                        </p>
+
+                        <h3>L&amp;D Operational Trainer</h3>
+
+                        <h4>Marks &amp; Spencer</h4>
+
+                        <p>
+                            Delivering operational training,
+                            supporting employee development
+                            and maintaining safe working
+                            processes.
+                        </p>
+
+                        <details class="career-details">
+
+                            <summary>
+                                Key Responsibilities
+                            </summary>
+
+                            <ul>
+
+                                <li>
+                                    Deliver site inductions
+                                    and tours.
+                                </li>
+
+                                <li>
+                                    Complete training
+                                    documentation and
+                                    maintain records in Excel.
+                                </li>
+
+                                <li>
+                                    Deliver operational
+                                    training.
+                                </li>
+
+                                <li>
+                                    Update processes to
+                                    support health and
+                                    safety requirements.
+                                </li>
+
+                            </ul>
+
+                        </details>
+
+                        <div class="career-skills">
+
+                            <span>Learning &amp; Development</span>
+                            <span>Operational Training</span>
+                            <span>Health &amp; Safety</span>
+                            <span>Microsoft Excel</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CAREER 5: FOOTBALL COACH
+                =========================================== -->
+
+                <article class="timeline-item">
+
+                    <div class="timeline-content">
+
+                        <p class="career-date">
+                            2011 – 2013
+                        </p>
+
+                        <h3>Football Coach</h3>
+
+                        <h4>Nottingham University</h4>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CAREER 6: SPORTS COACH
+                =========================================== -->
+
+                <article class="timeline-item">
+
+                    <div class="timeline-content">
+
+                        <p class="career-date">
+                            2009 – 2011
+                        </p>
+
+                        <h3>Sports Coach</h3>
+
+                        <h4>Notts County FC</h4>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CAREER 7: ASSISTANT STORE MANAGER
+                =========================================== -->
+
+                <article class="timeline-item">
+
+                    <div class="timeline-content">
+
+                        <p class="career-date">
+                            2008 – 2009
+                        </p>
+
+                        <h3>Assistant Store Manager</h3>
+
+                        <h4>Morrisons</h4>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CAREER 8: THE CO-OPERATIVE
+
+                     Duty Manager was my final position
+                     during my employment with the company.
+                =========================================== -->
+
+                <article class="timeline-item">
+
+                    <div class="timeline-content">
+
+                        <p class="career-date">
+                            2001 – 2008
+                        </p>
+
+                        <h3>Duty Manager</h3>
+
+                        <h4>The Co-operative</h4>
+
+                        <p>
+                            During my seven years with
+                            The Co-operative, I progressed
+                            through various roles, with
+                            Duty Manager being my final
+                            position within the company.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 9: QUALIFICATIONS AND CERTIFICATIONS
+
+             Displays my educational achievements and
+             professional qualifications.
+        =================================================== -->
+
+        <section class="work-section">
+
+            <p class="section-label">
+                04 / Professional Development
+            </p>
+
+            <h2>Qualifications &amp; Certifications</h2>
+
+            <p>
+                I believe continuous learning is an
+                important part of personal and professional
+                development. My qualifications reflect
+                the different stages of my career journey.
+            </p>
+
+
+            <!-- ==============================================
+                 SECTION 9.1: DATA AND TECHNOLOGY
+            =============================================== -->
+
+            <h3 class="skills-category">
+                Data &amp; Technology
+            </h3>
+
+            <div class="qualification-container">
+
+
+                <!-- LEVEL 6 AI AND MACHINE LEARNING -->
+
+                <article class="qualification-card">
+
+                    <span class="qualification-icon"
+                          aria-hidden="true">🎓</span>
+
+                    <p class="qualification-year">
+                        2026
+                    </p>
+
+                    <h3>
+                        Level 6 Artificial Intelligence
+                        &amp; Machine Learning
+                    </h3>
+
+                    <span class="learning-status">
+                        In Progress
+                    </span>
+
+                </article>
+
+
+                <!-- LEVEL 4 DATA FELLOWSHIP -->
+
+                <article class="qualification-card">
+
+                    <span class="qualification-icon"
+                          aria-hidden="true">🎓</span>
+
+                    <p class="qualification-year">
+                        2024
+                    </p>
+
+                    <h3>Data Fellowship Level 4</h3>
+
+                </article>
+
+
+                <!-- LEVEL 3 DATA FELLOWSHIP -->
+
+                <article class="qualification-card">
+
+                    <span class="qualification-icon"
+                          aria-hidden="true">🎓</span>
+
+                    <p class="qualification-year">
+                        2021
+                    </p>
+
+                    <h3>Data Fellowship Level 3</h3>
+
+                </article>
+
+            </div>
+
+
+
+
+
+            <!-- ==============================================
+                 SECTION 9.3: GENERAL EDUCATION
+            =============================================== -->
+
+            <h3 class="skills-category">
+                General Education
+            </h3>
+
+            <div class="qualification-container">
+
+
+                <!-- ENGLISH -->
+
+                <article class="qualification-card">
+
+                    <span class="qualification-icon"
+                          aria-hidden="true">📚</span>
+
+                    <p class="qualification-year">
+                        2020
+                    </p>
+
+                    <h3>Key Skills English Level 2</h3>
+
+                </article>
+
+
+                <!-- MATHS -->
+
+                <article class="qualification-card">
+
+                    <span class="qualification-icon"
+                          aria-hidden="true">📐</span>
+
+                    <p class="qualification-year">
+                        2020
+                    </p>
+
+                    <h3>Key Skills Maths Level 2</h3>
+
+                </article>
+
+
+                <!-- GCSE QUALIFICATIONS -->
+
+                <article class="qualification-card">
+
+                    <span class="qualification-icon"
+                          aria-hidden="true">🎓</span>
+
+                    <p class="qualification-year">
+                        2001
+                    </p>
+
+                    <h3>9 GCSEs</h3>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 10: PROFESSIONAL ACHIEVEMENTS
+
+             Highlights career and educational milestones.
+
+             Further achievements can be added as the
+             professional portfolio develops.
+        =================================================== -->
+
+        <section class="work-section">
+
+            <p class="section-label">
+                05 / Professional Achievements
+            </p>
+
+            <h2>Career Milestones</h2>
+
+            <div class="qualification-container">
+
+
+                <!-- CAREER PROGRESSION -->
+
+                <article class="qualification-card">
+
+                    <span class="qualification-icon"
+                          aria-hidden="true">📈</span>
+
+                    <h3>Career Progression</h3>
+
+                    <p>
+                        Progressing from operational
+                        training and project support
+                        into inventory analysis and
+                        data engineering responsibilities
+                        at Marks &amp; Spencer.
+                    </p>
+
+                </article>
+
+
+                <!-- PROFESSIONAL EDUCATION -->
+
+                <article class="qualification-card">
+
+                    <span class="qualification-icon"
+                          aria-hidden="true">🎓</span>
+
+                    <h3>Professional Development</h3>
+
+                    <p>
+                        Completing my Level 3 and
+                        Level 4 Data Fellowships
+                        and continuing my education
+                        through Level 6 AI and
+                        Machine Learning.
+                    </p>
+
+                </article>
+
+
+                <!-- TECHNICAL DEVELOPMENT -->
+
+                <article class="qualification-card">
+
+                    <span class="qualification-icon"
+                          aria-hidden="true">⚙️</span>
+
+                    <h3>Technical Development</h3>
+
+                    <p>
+                        Developing professional
+                        experience across cloud data
+                        solutions, data pipelines,
+                        business intelligence and
+                        process automation.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================================
+         SECTION 11: WEBSITE FOOTER
+
+         Reuses the shared website footer styling.
+    ======================================================= -->
+
+    <footer class="site-footer">
+
+        <h3>Tony Aplin</h3>
+
+        <p>Data | Football | Golf | Development</p>
+
+        <p>
+            &copy; 2026 Tony Aplin. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- ======================================================
+         SECTION 12: INITIALISE LUCIDE ICONS
+
+         Finds all elements containing data-lucide attributes
+         and converts them into scalable SVG outline icons.
+
+         The condition checks that the library has loaded
+         successfully before attempting to create the icons.
+    ======================================================= -->
+
+    <script>
+
+        if (typeof lucide !== "undefined") {
+
+            lucide.createIcons();
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+
+<!-- ==========================================================
+     END OF PROFESSIONAL WORK PAGE
+========================================================== -->

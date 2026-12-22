@@ -1,0 +1,841 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- ==========================================================
+     TONY APLIN - PERSONAL WEBSITE
+     SKEGNESS MASTERS PAGE
+
+     FILE: pages/skegness-masters.html
+
+     PAGE CONTENTS
+     ----------------------------------------------------------
+     SECTION 1  - Document Settings
+     SECTION 2  - Website Header
+     SECTION 3  - Main Navigation
+     SECTION 4  - Main Page Content
+     SECTION 5  - Tournament Introduction
+     SECTION 6  - Tournament Overview
+     SECTION 7  - Tournament Competitions
+     SECTION 8  - Dynamic Leaderboard
+     SECTION 9  - Website Footer
+     SECTION 10 - JavaScript Application
+     ========================================================== -->
+
+
+<!-- ==========================================================
+     SECTION 1: DOCUMENT SETTINGS
+     ========================================================== -->
+
+<head>
+
+    <!-- Defines the character encoding for the website. -->
+
+    <meta charset="UTF-8">
+
+
+    <!-- Allows the website to adapt to different screen sizes,
+         including mobile phones and tablets. -->
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+
+    <!-- Provides a description of this page for search engines. -->
+
+    <meta name="description"
+          content="The Skegness Masters golf tournament.
+          Explore tournament results, competitions,
+          leaderboards and golf statistics.">
+
+
+    <!-- Defines the title displayed in the browser tab. -->
+
+    <title>Skegness Masters | Tony Aplin</title>
+
+
+    <!-- Connects this page to our main website stylesheet.
+
+         The ../ moves back one folder from pages
+         to the main MyFirstProject folder. -->
+
+    <link rel="stylesheet" href="../style.css">
+
+</head>
+
+
+<!-- ==========================================================
+     SECTION 2: WEBSITE HEADER
+     ========================================================== -->
+
+<body>
+
+    <!-- The website header contains the personal branding,
+         profile image and main navigation. -->
+
+    <header class="site-header">
+
+
+        <!-- ==================================================
+             SECTION 2.1: HEADER CONTENT
+             ================================================== -->
+
+        <div class="header-content">
+
+
+            <!-- ==============================================
+                 SECTION 2.2: WEBSITE TITLE
+                 ============================================== -->
+
+            <div class="header-text">
+
+                <!-- Main website heading. -->
+
+                <h1>Tony Aplin</h1>
+
+
+                <!-- Subtitle specific to the golf page. -->
+
+                <p>Golf | Competition | Statistics</p>
+
+            </div>
+
+
+            <!-- ==============================================
+                 SECTION 2.3: PROFILE IMAGE
+                 ============================================== -->
+
+            <!-- Uses the same profile image as the other pages
+                 to maintain consistent website branding. -->
+
+            <img
+                src="../images/profile/tony.jpeg"
+                alt="Tony Aplin"
+                class="profile-image"
+            >
+
+        </div>
+
+
+        <!-- ==================================================
+             SECTION 3: MAIN NAVIGATION
+             ================================================== -->
+
+        <!-- Allows visitors to move between the main sections
+             of the personal website. -->
+
+        <nav class="main-navigation"
+             aria-label="Main navigation">
+
+
+            <!-- ==============================================
+                 SECTION 3.1: HOME PAGE
+                 ============================================== -->
+
+            <a href="../index.html">
+
+                <span class="nav-icon"
+                      aria-hidden="true">🏠</span>
+
+                Home
+
+            </a>
+
+
+            <!-- ==============================================
+                 SECTION 3.2: WORK PAGE
+                 ============================================== -->
+
+            <a href="work.html">
+
+                <span class="nav-icon"
+                      aria-hidden="true">💼</span>
+
+                Work
+
+            </a>
+
+
+            <!-- ==============================================
+                 SECTION 3.3: FOOTBALL COACHING PAGE
+                 ============================================== -->
+
+            <a href="football-coaching.html">
+
+                <span class="nav-icon"
+                      aria-hidden="true">⚽</span>
+
+                Football Coaching
+
+            </a>
+
+
+            <!-- ==============================================
+                 SECTION 3.4: SKEGNESS MASTERS PAGE
+                 ============================================== -->
+
+            <!-- The active class highlights the current page.
+
+                 aria-current tells assistive technologies
+                 that this is the page currently being viewed. -->
+
+            <a href="skegness-masters.html"
+               class="active"
+               aria-current="page">
+
+                <span class="nav-icon"
+                      aria-hidden="true">⛳</span>
+
+                Skegness Masters
+
+            </a>
+
+
+            <!-- ==============================================
+                 SECTION 3.5: PROJECTS PAGE
+                 ============================================== -->
+
+            <a href="projects.html">
+
+                <span class="nav-icon"
+                      aria-hidden="true">📊</span>
+
+                Projects
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ======================================================
+         SECTION 4: MAIN PAGE CONTENT
+         ====================================================== -->
+
+    <!-- Contains all content specific to the Skegness Masters.
+
+         The golf-page class allows us to apply styling without
+         affecting the other pages on the website. -->
+
+    <main class="golf-page">
+
+
+        <!-- ==================================================
+             SECTION 5: TOURNAMENT INTRODUCTION
+             ================================================== -->
+
+        <!-- The tournament banner introduces the Skegness Masters.
+
+             The logo is displayed as a separate image rather
+             than a background image.
+
+             CSS Flexbox positions the logo on the left and
+             the tournament information on the right. -->
+
+        <section class="golf-hero">
+
+
+            <!-- ==============================================
+                 SECTION 5.1: TOURNAMENT LOGO
+                 ============================================== -->
+
+            <!-- This container controls the position and
+                 dimensions of the tournament logo. -->
+
+            <div class="golf-hero-logo">
+
+                <!-- The full logo is displayed without cropping
+                     using object-fit: contain in our CSS. -->
+
+                <img
+                    src="../images/golf/skegness-masters.jpg"
+                    alt="Skegness Masters tournament logo"
+                    class="golf-tournament-logo"
+                >
+
+            </div>
+
+
+            <!-- ==============================================
+                 SECTION 5.2: TOURNAMENT INFORMATION
+                 ============================================== -->
+
+            <!-- Contains the tournament title, slogan
+                 and golf course information. -->
+
+            <div class="golf-hero-content">
+
+
+                <!-- Small gold tournament label. -->
+
+                <p class="golf-hero-label">
+
+                    The Annual Golf Tournament
+
+                </p>
+
+
+                <!-- Main tournament heading. -->
+
+                <h2>The Skegness Masters</h2>
+
+
+                <!-- Tournament slogan. -->
+
+                <h3>Golf. Friendship. Competition.</h3>
+
+
+                <!-- Tournament location. -->
+
+                <p class="golf-hero-location">
+
+                    North Shore Golf Club | Skegness
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 6: TOURNAMENT OVERVIEW
+             ================================================== -->
+
+        <!-- Introduces the tournament and provides visitors
+             with a brief overview of the golf weekend. -->
+
+        <section class="golf-section">
+
+
+            <!-- ==============================================
+                 SECTION 6.1: SECTION HEADING
+                 ============================================== -->
+
+            <p class="golf-section-label">
+
+                Tournament Overview
+
+            </p>
+
+            <h2>Welcome to the Skegness Masters</h2>
+
+
+            <!-- ==============================================
+                 SECTION 6.2: TOURNAMENT DESCRIPTION
+                 ============================================== -->
+
+            <p>
+
+                The Skegness Masters brings together a group
+                of friends who share a passion for golf,
+                competition and great banter.
+
+            </p>
+
+            <p>
+
+                Across two days of competitive golf, players
+                compete in a variety of formats, creating
+                unforgettable memories, friendly rivalries
+                and the opportunity to be crowned
+                Skegness Masters champion.
+
+            </p>
+
+
+            <!-- ==============================================
+                 SECTION 6.3: TOURNAMENT STATISTICS GRID
+                 ============================================== -->
+
+            <!-- CSS Grid displays four individual cards.
+
+                 These cards automatically adapt to smaller
+                 screen sizes using our responsive CSS. -->
+
+            <div class="golf-stats-grid">
+
+
+                <!-- ==========================================
+                     CARD 1: TOURNAMENT DURATION
+                     ========================================== -->
+
+                <article class="golf-stat-card">
+
+                    <span class="golf-stat-icon"
+                          aria-hidden="true">📅</span>
+
+                    <h3>2</h3>
+
+                    <p>Days</p>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CARD 2: TOTAL GOLF HOLES
+                     ========================================== -->
+
+                <article class="golf-stat-card">
+
+                    <span class="golf-stat-icon"
+                          aria-hidden="true">⛳</span>
+
+                    <h3>36</h3>
+
+                    <p>Holes</p>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CARD 3: TOURNAMENT PARTICIPANTS
+                     ========================================== -->
+
+                <article class="golf-stat-card">
+
+                    <span class="golf-stat-icon"
+                          aria-hidden="true">👥</span>
+
+                    <h3>16+</h3>
+
+                    <p>Players</p>
+
+                </article>
+
+
+                <!-- ==========================================
+                     CARD 4: TOURNAMENT ATMOSPHERE
+                     ========================================== -->
+
+                <article class="golf-stat-card">
+
+                    <span class="golf-stat-icon"
+                          aria-hidden="true">🍻</span>
+
+                    <h3>Great</h3>
+
+                    <p>Banter</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 7: TOURNAMENT COMPETITIONS
+             ================================================== -->
+
+        <!-- Introduces the four competition formats
+             played during the Skegness Masters. -->
+
+        <section class="golf-section">
+
+
+            <!-- ==============================================
+                 SECTION 7.1: SECTION HEADING
+                 ============================================== -->
+
+            <p class="golf-section-label">
+
+                Competition Formats
+
+            </p>
+
+            <h2>Tournament Competitions</h2>
+
+
+            <!-- ==============================================
+                 SECTION 7.2: COMPETITION CARDS GRID
+                 ============================================== -->
+
+            <div class="golf-competition-grid">
+
+
+                <!-- ==========================================
+                     COMPETITION 1: INDIVIDUAL STABLEFORD
+                     ========================================== -->
+
+                <article class="golf-competition-card">
+
+                    <span class="golf-stat-icon"
+                          aria-hidden="true">🏆</span>
+
+                    <h3>Individual Stableford</h3>
+
+                    <p>
+
+                        Individual competition across both
+                        days to determine the overall
+                        tournament champion.
+
+                    </p>
+
+                </article>
+
+
+                <!-- ==========================================
+                     COMPETITION 2: RYDER CUP
+                     ========================================== -->
+
+                <article class="golf-competition-card">
+
+                    <span class="golf-stat-icon"
+                          aria-hidden="true">⚔️</span>
+
+                    <h3>Ryder Cup</h3>
+
+                    <p>
+
+                        Team competition featuring pairs
+                        and singles matches across the
+                        two days of golf.
+
+                    </p>
+
+                </article>
+
+
+                <!-- ==========================================
+                     COMPETITION 3: FANTASY 4 BALL
+                     ========================================== -->
+
+                <article class="golf-competition-card">
+
+                    <span class="golf-stat-icon"
+                          aria-hidden="true">⭐</span>
+
+                    <h3>Fantasy 4 Ball</h3>
+
+                    <p>
+
+                        An additional fantasy competition
+                        running alongside the main
+                        tournament.
+
+                    </p>
+
+                </article>
+
+
+                <!-- ==========================================
+                     COMPETITION 4: DOUBLES
+                     ========================================== -->
+
+                <article class="golf-competition-card">
+
+                    <span class="golf-stat-icon"
+                          aria-hidden="true">🤝</span>
+
+                    <h3>Doubles</h3>
+
+                    <p>
+
+                        A pairs competition adding another
+                        competitive element to the
+                        golf weekend.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 8: DYNAMIC TOURNAMENT LEADERBOARD
+             ================================================== -->
+
+        <!-- This section displays the tournament results.
+
+             DATA PIPELINE
+             --------------------------------------------------
+             1. PostgreSQL stores the tournament results.
+             2. Python connects to the PostgreSQL database.
+             3. SQL retrieves the latest tournament year.
+             4. Pandas creates a DataFrame.
+             5. Python exports the DataFrame to JSON.
+             6. JavaScript retrieves the JSON file.
+             7. JavaScript generates the HTML table rows.
+
+             IMPORTANT:
+             The leaderboard data is not hardcoded into HTML.
+             The results are generated dynamically from JSON.
+             ================================================== -->
+
+        <section class="golf-section">
+
+
+            <!-- ==============================================
+                 SECTION 8.1: LEADERBOARD HEADING
+                 ============================================== -->
+
+            <p class="golf-section-label">
+
+                Tournament Results
+
+            </p>
+
+
+            <!-- JavaScript uses this ID to automatically
+                 update the heading with the tournament year.
+
+                 Example: Skegness Masters 2025
+
+                 Do not rename this ID without also updating
+                 the corresponding code in app.js. -->
+
+            <h2 id="leaderboard-title">
+
+                Tournament Leaderboard
+
+            </h2>
+
+
+            <!-- Identifies the competition being displayed. -->
+
+            <h3>Individual Stableford</h3>
+
+
+            <!-- ==============================================
+                 SECTION 8.2: LEADERBOARD STATUS
+                 ============================================== -->
+
+            <!-- JavaScript updates this paragraph when
+                 the JSON data has been successfully loaded.
+
+                 Example: 16 players
+
+                 If the data cannot be retrieved, JavaScript
+                 displays an appropriate error message.
+
+                 role="status" allows assistive technologies
+                 to announce changes to the status. -->
+
+            <p id="leaderboard-status"
+               role="status">
+
+                Waiting for leaderboard data...
+
+            </p>
+
+
+            <!-- ==============================================
+                 SECTION 8.3: LEADERBOARD TABLE CONTAINER
+                 ============================================== -->
+
+            <!-- The wrapper allows horizontal scrolling
+                 on smaller screens without affecting
+                 the width of the entire website. -->
+
+            <div class="golf-table-wrapper">
+
+
+                <!-- ==========================================
+                     SECTION 8.4: LEADERBOARD TABLE
+                     ========================================== -->
+
+                <table class="golf-leaderboard"
+                       aria-labelledby="leaderboard-title">
+
+
+                    <!-- ======================================
+                         SECTION 8.5: TABLE HEADINGS
+                         ====================================== -->
+
+                    <!-- These headings remain static.
+
+                         JavaScript generates the player
+                         results underneath these headings. -->
+
+                    <thead>
+
+                        <tr>
+
+                            <!-- Overall finishing position. -->
+
+                            <th scope="col">
+
+                                Position
+
+                            </th>
+
+
+                            <!-- Tournament participant name. -->
+
+                            <th scope="col">
+
+                                Player
+
+                            </th>
+
+
+                            <!-- Stableford points from Day 1. -->
+
+                            <th scope="col">
+
+                                Day 1
+
+                            </th>
+
+
+                            <!-- Stableford points from Day 2. -->
+
+                            <th scope="col">
+
+                                Day 2
+
+                            </th>
+
+
+                            <!-- Overall tournament points. -->
+
+                            <th scope="col">
+
+                                Total Points
+
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <!-- ======================================
+                         SECTION 8.6: DYNAMIC TABLE BODY
+                         ====================================== -->
+
+                    <!-- IMPORTANT:
+
+                         This table body is intentionally empty.
+
+                         JavaScript retrieves the JSON data
+                         and creates one table row for each
+                         tournament participant.
+
+                         The ID leaderboard-body connects
+                         this HTML element to app.js.
+
+                         Do not remove or rename this ID. -->
+
+                    <tbody id="leaderboard-body">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- ==============================================
+                 SECTION 8.7: DATA SOURCE INFORMATION
+                 ============================================== -->
+
+            <!-- Provides transparency about where the
+                 tournament results originate. -->
+
+            <p class="golf-data-source">
+
+                Data sourced from PostgreSQL via JSON.
+
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             FUTURE SKEGNESS MASTERS DEVELOPMENT
+             ==================================================
+
+             Additional sections will be developed in
+             future lessons.
+
+             Planned features:
+
+             1.  Tournament Champion and Podium
+             2.  Historical Year Selection
+             3.  Hall of Fame
+             4.  Player Profiles
+             5.  Tournament History
+             6.  Golf Statistics
+             7.  Ryder Cup Results
+             8.  Fantasy 4 Ball Results
+             9.  Doubles Results
+             10. Photo Gallery
+
+             ================================================== -->
+
+    </main>
+
+
+    <!-- ======================================================
+         SECTION 9: WEBSITE FOOTER
+         ====================================================== -->
+
+    <!-- The footer maintains consistent branding across
+         every page of the personal website. -->
+
+    <footer class="site-footer">
+
+
+        <!-- ==============================================
+             SECTION 9.1: PERSONAL BRANDING
+             ============================================== -->
+
+        <h3>Tony Aplin</h3>
+
+        <p>Data | Football | Golf | Development</p>
+
+
+        <!-- ==============================================
+             SECTION 9.2: COPYRIGHT INFORMATION
+             ============================================== -->
+
+        <p>
+
+            &copy; 2026 Tony Aplin.
+            All rights reserved.
+
+        </p>
+
+    </footer>
+
+
+    <!-- ======================================================
+         SECTION 10: JAVASCRIPT APPLICATION
+         ====================================================== -->
+
+    <!-- Connects the HTML page to our JavaScript application.
+
+         The JavaScript file is loaded at the bottom of the
+         page so that the HTML elements are available.
+
+         The application retrieves the JSON data and populates
+         the tournament leaderboard automatically.
+
+         FILE LOCATION:
+         ../app.js
+
+         DATA LOCATION:
+         ../data/skegness_leaderboard.json
+
+         IMPORTANT:
+         Database credentials are never stored in HTML
+         or JavaScript.
+         ====================================================== -->
+
+    <script src="../app.js"></script>
+
+
+</body>
+
+</html>
+
+<!-- ==========================================================
+     END OF SKEGNESS MASTERS PAGE
+     ========================================================== -->

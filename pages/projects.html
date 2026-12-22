@@ -1,0 +1,945 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- ==========================================================
+     TONY APLIN - PERSONAL WEBSITE
+     PROJECT PORTFOLIO
+
+     FILE: pages/projects.html
+
+     PAGE CONTENTS
+     ----------------------------------------------------------
+     SECTION 1  - Document Settings
+     SECTION 2  - Website Header
+     SECTION 3  - Main Navigation
+     SECTION 4  - Main Page Content
+     SECTION 5  - Portfolio Introduction
+     SECTION 6  - Project Categories
+     SECTION 7  - Featured Projects
+     SECTION 8  - Future Project Development
+     SECTION 9  - Website Footer
+     SECTION 10 - JavaScript Libraries
+     ========================================================== -->
+
+
+<!-- ==========================================================
+     SECTION 1: DOCUMENT SETTINGS
+     ========================================================== -->
+
+<head>
+
+    <!-- Define the website character encoding. -->
+
+    <meta charset="UTF-8">
+
+
+    <!-- Enable responsive layouts on mobile devices. -->
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+
+    <!-- Describe the page for search engines. -->
+
+    <meta name="description"
+          content="Tony Aplin's personal project portfolio,
+          exploring data engineering, analytics,
+          automation and application development.">
+
+
+    <!-- Browser tab title. -->
+
+    <title>Projects | Tony Aplin</title>
+
+
+    <!-- Connect to the main website stylesheet. -->
+
+    <link rel="stylesheet" href="../style.css">
+
+
+    <!-- Import the professional Lucide icon library. -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+
+<!-- ==========================================================
+     SECTION 2: WEBSITE HEADER
+     ========================================================== -->
+
+<body>
+
+    <header class="site-header">
+
+
+        <!-- ==================================================
+             SECTION 2.1: HEADER CONTENT
+             ================================================== -->
+
+        <div class="header-content">
+
+
+            <!-- Website title and page subtitle. -->
+
+            <div class="header-text">
+
+                <h1>Tony Aplin</h1>
+
+                <p>Data | Innovation | Development</p>
+
+            </div>
+
+
+            <!-- Personal profile image. -->
+
+            <img
+                src="../images/profile/tony.jpeg"
+                alt="Tony Aplin"
+                class="profile-image"
+            >
+
+        </div>
+
+
+        <!-- ==================================================
+             SECTION 3: MAIN NAVIGATION
+             ================================================== -->
+
+        <nav class="main-navigation"
+             aria-label="Main navigation">
+
+
+            <!-- SECTION 3.1: HOME PAGE -->
+
+            <a href="../index.html">
+
+                <span class="nav-icon"
+                      aria-hidden="true">🏠</span>
+
+                Home
+
+            </a>
+
+
+            <!-- SECTION 3.2: WORK PAGE -->
+
+            <a href="work.html">
+
+                <span class="nav-icon"
+                      aria-hidden="true">💼</span>
+
+                Work
+
+            </a>
+
+
+            <!-- SECTION 3.3: FOOTBALL COACHING PAGE -->
+
+            <a href="football-coaching.html">
+
+                <span class="nav-icon"
+                      aria-hidden="true">⚽</span>
+
+                Football Coaching
+
+            </a>
+
+
+            <!-- SECTION 3.4: SKEGNESS MASTERS PAGE -->
+
+            <a href="skegness-masters.html">
+
+                <span class="nav-icon"
+                      aria-hidden="true">⛳</span>
+
+                Skegness Masters
+
+            </a>
+
+
+            <!-- SECTION 3.5: PROJECTS PAGE
+
+                 The active class highlights the current page. -->
+
+            <a href="projects.html"
+               class="active"
+               aria-current="page">
+
+                <span class="nav-icon"
+                      aria-hidden="true">📊</span>
+
+                Projects
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ======================================================
+         SECTION 4: MAIN PAGE CONTENT
+         ====================================================== -->
+
+    <!-- The projects-page class allows us to style this page
+         without affecting the other website pages. -->
+
+    <main class="projects-page">
+
+
+        <!-- ==================================================
+             SECTION 5: PORTFOLIO INTRODUCTION
+             ================================================== -->
+
+        <section class="projects-introduction">
+
+
+            <!-- SECTION 5.1: INTRODUCTION HEADING -->
+
+            <p class="project-section-label">
+
+                01 / Project Portfolio
+
+            </p>
+
+            <h2>My Projects</h2>
+
+            <h3>Turning Ideas into Solutions</h3>
+
+
+            <!-- SECTION 5.2: PORTFOLIO DESCRIPTION -->
+
+            <p>
+
+                Welcome to my personal project portfolio,
+                a collection of projects that demonstrate
+                my passion for data, technology, innovation
+                and continuous development.
+
+            </p>
+
+            <p>
+
+                My aim is to explore new technologies,
+                develop practical solutions and apply my
+                knowledge of data engineering, analytics,
+                automation and application development
+                to real-world challenges.
+
+            </p>
+
+            <p>
+
+                This portfolio will continue to evolve as
+                I develop new projects, expand my technical
+                knowledge and explore emerging technologies.
+
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 6: PROJECT CATEGORIES
+             ================================================== -->
+
+        <section class="projects-section">
+
+
+            <!-- SECTION 6.1: CATEGORY HEADING -->
+
+            <p class="project-section-label">
+
+                02 / Areas of Development
+
+            </p>
+
+            <h2>Project Categories</h2>
+
+            <p>
+
+                The following categories represent the
+                areas of technology and development
+                that I am interested in exploring.
+
+            </p>
+
+
+            <!-- ==============================================
+                 SECTION 6.2: CATEGORY CARDS
+                 ============================================== -->
+
+            <!-- CSS Grid controls the layout of these cards.
+
+                 These are currently informational cards.
+                 Filtering can be introduced in a future lesson. -->
+
+            <div class="project-category-grid">
+
+
+                <!-- CATEGORY 1: DATA ENGINEERING -->
+
+                <article class="project-category-card">
+
+                    <i data-lucide="database"
+                       class="project-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Data Engineering</h3>
+
+                    <p>
+                        Data pipelines, databases,
+                        ETL and ELT processes.
+                    </p>
+
+                </article>
+
+
+                <!-- CATEGORY 2: DATA ANALYTICS -->
+
+                <article class="project-category-card">
+
+                    <i data-lucide="chart-no-axes-combined"
+                       class="project-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Data Analytics</h3>
+
+                    <p>
+                        Data visualisation, reporting
+                        and statistical analysis.
+                    </p>
+
+                </article>
+
+
+                <!-- CATEGORY 3: ARTIFICIAL INTELLIGENCE -->
+
+                <article class="project-category-card">
+
+                    <i data-lucide="brain-circuit"
+                       class="project-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>AI &amp; Machine Learning</h3>
+
+                    <p>
+                        Predictive modelling, forecasting
+                        and intelligent solutions.
+                    </p>
+
+                </article>
+
+
+                <!-- CATEGORY 4: AUTOMATION -->
+
+                <article class="project-category-card">
+
+                    <i data-lucide="workflow"
+                       class="project-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Automation</h3>
+
+                    <p>
+                        Automated workflows, scripting
+                        and process improvements.
+                    </p>
+
+                </article>
+
+
+                <!-- CATEGORY 5: APPLICATION DEVELOPMENT -->
+
+                <article class="project-category-card">
+
+                    <i data-lucide="app-window"
+                       class="project-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Application Development</h3>
+
+                    <p>
+                        Developing practical applications
+                        and digital solutions.
+                    </p>
+
+                </article>
+
+
+                <!-- CATEGORY 6: WEB DEVELOPMENT -->
+
+                <article class="project-category-card">
+
+                    <i data-lucide="code-xml"
+                       class="project-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Web Development</h3>
+
+                    <p>
+                        Interactive websites and
+                        data-driven web applications.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 7: FEATURED PROJECTS
+             ================================================== -->
+
+        <section class="projects-section">
+
+
+            <!-- SECTION 7.1: FEATURED PROJECTS HEADING -->
+
+            <p class="project-section-label">
+
+                03 / Project Showcase
+
+            </p>
+
+            <h2>Featured Projects</h2>
+
+            <p>
+
+                Practical projects demonstrating the
+                application of technical knowledge,
+                problem-solving and continuous learning.
+
+            </p>
+
+
+            <!-- ==============================================
+                 SECTION 7.2: PROJECT CONTAINER
+                 ============================================== -->
+
+            <!-- Additional projects can be added inside
+                 this container in the future. -->
+
+            <div class="featured-projects">
+
+
+                <!-- ==========================================
+                     PROJECT 001:
+                     SKEGNESS MASTERS DATA PIPELINE
+                     ========================================== -->
+
+                <article class="featured-project"
+                         id="skegness-data-pipeline">
+
+
+                    <!-- ======================================
+                         SECTION 7.3: PROJECT HEADER
+                         ====================================== -->
+
+                    <div class="featured-project-header">
+
+
+                        <!-- Project identification. -->
+
+                        <div>
+
+                            <p class="project-number">
+
+                                Project 001 | Data Engineering
+
+                            </p>
+
+                            <h3>
+
+                                Skegness Masters Data Pipeline
+
+                            </h3>
+
+                        </div>
+
+
+                        <!-- Current project status. -->
+
+                        <span class="project-status">
+
+                            <span class="project-status-dot"
+                                  aria-hidden="true"></span>
+
+                            Working
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- ======================================
+                         SECTION 7.4: PROJECT DESCRIPTION
+                         ====================================== -->
+
+                    <p class="project-description">
+
+                        An end-to-end data pipeline designed
+                        to extract golf tournament results
+                        from a PostgreSQL database and present
+                        them through a dynamic website
+                        leaderboard.
+
+                    </p>
+
+
+                    <!-- ======================================
+                         SECTION 7.5: PROJECT OBJECTIVE
+                         ====================================== -->
+
+                    <div class="project-information">
+
+                        <h4>Project Objective</h4>
+
+                        <p>
+
+                            Develop a reusable data extraction
+                            and presentation process that
+                            removes the requirement to manually
+                            enter tournament results into
+                            the website HTML.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- ======================================
+                         SECTION 7.6: DATA ARCHITECTURE
+                         ====================================== -->
+
+                    <div class="project-information">
+
+                        <h4>Data Pipeline Architecture</h4>
+
+                        <p>
+
+                            The following architecture
+                            demonstrates how data moves from
+                            the source database to the
+                            tournament leaderboard.
+
+                        </p>
+
+
+                        <!-- ==================================
+                             DATA PIPELINE FLOW
+                             ================================== -->
+
+                        <div class="project-pipeline">
+
+
+                            <!-- STAGE 1: SOURCE DATABASE -->
+
+                            <div class="pipeline-stage">
+
+                                <i data-lucide="database"
+                                   class="project-icon"
+                                   aria-hidden="true"></i>
+
+                                <h5>PostgreSQL</h5>
+
+                                <p>Source Database</p>
+
+                            </div>
+
+
+                            <!-- PIPELINE CONNECTION -->
+
+                            <div class="pipeline-arrow"
+                                 aria-hidden="true">
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </div>
+
+
+                            <!-- STAGE 2: DATA EXTRACTION -->
+
+                            <div class="pipeline-stage">
+
+                                <i data-lucide="code-xml"
+                                   class="project-icon"
+                                   aria-hidden="true"></i>
+
+                                <h5>Python &amp; SQL</h5>
+
+                                <p>Data Extraction</p>
+
+                            </div>
+
+
+                            <!-- PIPELINE CONNECTION -->
+
+                            <div class="pipeline-arrow"
+                                 aria-hidden="true">
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </div>
+
+
+                            <!-- STAGE 3: DATA PROCESSING -->
+
+                            <div class="pipeline-stage">
+
+                                <i data-lucide="table"
+                                   class="project-icon"
+                                   aria-hidden="true"></i>
+
+                                <h5>Pandas</h5>
+
+                                <p>Data Processing</p>
+
+                            </div>
+
+
+                            <!-- PIPELINE CONNECTION -->
+
+                            <div class="pipeline-arrow"
+                                 aria-hidden="true">
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </div>
+
+
+                            <!-- STAGE 4: DATA EXPORT -->
+
+                            <div class="pipeline-stage">
+
+                                <i data-lucide="file-json"
+                                   class="project-icon"
+                                   aria-hidden="true"></i>
+
+                                <h5>JSON</h5>
+
+                                <p>Data Export</p>
+
+                            </div>
+
+
+                            <!-- PIPELINE CONNECTION -->
+
+                            <div class="pipeline-arrow"
+                                 aria-hidden="true">
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </div>
+
+
+                            <!-- STAGE 5: WEBSITE PRESENTATION -->
+
+                            <div class="pipeline-stage">
+
+                                <i data-lucide="monitor"
+                                   class="project-icon"
+                                   aria-hidden="true"></i>
+
+                                <h5>JavaScript</h5>
+
+                                <p>Web Leaderboard</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ======================================
+                         SECTION 7.7: TECHNOLOGIES USED
+                         ====================================== -->
+
+                    <div class="project-information">
+
+                        <h4>Technologies Used</h4>
+
+                        <div class="project-technology-tags">
+
+                            <span>PostgreSQL</span>
+
+                            <span>SQL</span>
+
+                            <span>Python</span>
+
+                            <span>Pandas</span>
+
+                            <span>psycopg2</span>
+
+                            <span>Jupyter Notebook</span>
+
+                            <span>JSON</span>
+
+                            <span>JavaScript</span>
+
+                            <span>HTML</span>
+
+                            <span>CSS</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ======================================
+                         SECTION 7.8: TECHNICAL IMPLEMENTATION
+                         ====================================== -->
+
+                    <!-- The details element creates an
+                         expandable section without requiring
+                         additional JavaScript. -->
+
+                    <details class="project-details">
+
+                        <summary>
+
+                            Technical Implementation
+
+                        </summary>
+
+                        <ul>
+
+                            <li>
+                                Establish a Python connection
+                                to the PostgreSQL database.
+                            </li>
+
+                            <li>
+                                Store database credentials
+                                separately using environment
+                                variables.
+                            </li>
+
+                            <li>
+                                Execute a SQL query to retrieve
+                                results from the latest
+                                tournament year.
+                            </li>
+
+                            <li>
+                                Convert the extracted results
+                                into a Pandas DataFrame.
+                            </li>
+
+                            <li>
+                                Export the DataFrame into a
+                                structured JSON file.
+                            </li>
+
+                            <li>
+                                Retrieve the JSON data using
+                                the JavaScript Fetch API.
+                            </li>
+
+                            <li>
+                                Dynamically generate the
+                                tournament leaderboard.
+                            </li>
+
+                        </ul>
+
+                    </details>
+
+
+                    <!-- ======================================
+                         SECTION 7.9: PROJECT OUTCOME
+                         ====================================== -->
+
+                    <div class="project-outcome">
+
+                        <h4>
+
+                            <i data-lucide="check-circle"
+                               aria-hidden="true"></i>
+
+                            Project Outcome
+
+                        </h4>
+
+                        <p>
+
+                            A working data-driven tournament
+                            leaderboard displaying player
+                            positions, individual daily
+                            scores and total Stableford points.
+
+                        </p>
+
+                        <p>
+
+                            The leaderboard is generated
+                            dynamically from a JSON file,
+                            allowing tournament results to
+                            be updated without manually
+                            editing the HTML table.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- ======================================
+                         SECTION 7.10: FUTURE IMPROVEMENTS
+                         ====================================== -->
+
+                    <details class="project-details">
+
+                        <summary>
+
+                            Future Improvements
+
+                        </summary>
+
+                        <ul>
+
+                            <li>
+                                Automate the data extraction
+                                and JSON export process.
+                            </li>
+
+                            <li>
+                                Introduce historical
+                                tournament year selection.
+                            </li>
+
+                            <li>
+                                Develop additional
+                                competition leaderboards.
+                            </li>
+
+                            <li>
+                                Introduce player performance
+                                statistics and visualisations.
+                            </li>
+
+                            <li>
+                                Explore an API-based solution
+                                for live database connectivity.
+                            </li>
+
+                        </ul>
+
+                    </details>
+
+
+                    <!-- ======================================
+                         SECTION 7.11: PROJECT DEMONSTRATION
+                         ====================================== -->
+
+                    <!-- Links directly to the working
+                         Skegness Masters website page. -->
+
+                    <div class="project-actions">
+
+                        <a href="skegness-masters.html#leaderboard-title"
+                           class="project-button">
+
+                            <i data-lucide="external-link"
+                               aria-hidden="true"></i>
+
+                            View Tournament Leaderboard
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================================
+                     SECTION 8: FUTURE PROJECT DEVELOPMENT
+                     ==========================================
+
+                     Additional projects should be added here.
+
+                     Each project should contain:
+
+                     1.  Project Number
+                     2.  Project Name
+                     3.  Project Category
+                     4.  Project Status
+                     5.  Project Description
+                     6.  Project Objective
+                     7.  Technical Architecture
+                     8.  Technologies Used
+                     9.  Technical Implementation
+                     10. Project Outcome
+                     11. Future Improvements
+                     12. Project Demonstration
+
+                     Example:
+
+                     <article class="featured-project">
+
+                         Project 002 content goes here.
+
+                     </article>
+
+                     No placeholder projects are displayed
+                     to website visitors.
+
+                     ========================================== -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================================
+         SECTION 9: WEBSITE FOOTER
+         ====================================================== -->
+
+    <footer class="site-footer">
+
+        <h3>Tony Aplin</h3>
+
+        <p>Data | Football | Golf | Development</p>
+
+        <p>
+
+            &copy; 2026 Tony Aplin.
+            All rights reserved.
+
+        </p>
+
+    </footer>
+
+
+    <!-- ======================================================
+         SECTION 10: JAVASCRIPT LIBRARIES
+         ====================================================== -->
+
+    <!-- Initialise the Lucide icon library.
+
+         The condition prevents an error if the external
+         icon library is unavailable. -->
+
+    <script>
+
+        if (typeof lucide !== "undefined") {
+
+            lucide.createIcons();
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+
+<!-- ==========================================================
+     END OF PROJECTS PAGE
+     ========================================================== -->
