@@ -1,0 +1,3979 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- ==========================================================
+     TONY APLIN | TOURNAMENT MANAGER
+
+     FILE: pages/tournament-manager.html
+
+     CONTENTS
+     ----------------------------------------------------------
+     SECTION 1 - Website configuration and colour palette
+     SECTION 2 - Application layout and draw animations
+     SECTION 3 - Personal website theme and responsive styling
+     SECTION 4 - Return to Projects
+     SECTION 5 - Tournament setup and player import
+     SECTION 6 - Live draw studio and results
+     SECTION 7 - JavaScript application
+     ========================================================== -->
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Tony Aplin | Tournament Manager</title>
+
+<meta name="description"
+      content="Create random tournament groups and matches
+      with the Tournament Manager by Tony Aplin.">
+
+<style>
+
+/* ==========================================================
+   SECTION 1: WEBSITE COLOUR PALETTE
+
+   Matches the metallic blue and red theme of the website.
+========================================================== */
+
+:root {
+    color-scheme: dark;
+
+    --background-colour: #0b1118;
+    --header-colour: #101e2b;
+    --card-colour: #162633;
+    --border-colour: #334b60;
+    --heading-colour: #8fb3ce;
+    --text-colour: #e2e8f0;
+    --secondary-text: #a0b4c5;
+    --accent-colour: #e63946;
+    --hover-colour: #ff7883;
+    --red-glow: rgba(230,57,70,.25);
+    --blue-glow: rgba(143,179,206,.15);
+
+    /* Original application colour variables. */
+
+    --gold: var(--heading-colour);
+    --gold2: var(--hover-colour);
+    --green: #6ed6a0;
+    --panel: var(--header-colour);
+    --panel2: var(--card-colour);
+    --line: var(--border-colour);
+    --text: var(--text-colour);
+    --muted: var(--secondary-text);
+}
+
+
+/* ==========================================================
+   SECTION 2: ORIGINAL APPLICATION LAYOUT
+========================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #050709;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+
+/* Main application container. */
+
+.shell {
+    width: min(1500px, 98vw);
+    margin: auto;
+    padding: 14px;
+}
+
+
+/* ==========================================================
+   SECTION 2.1: TOURNAMENT HEADER
+========================================================== */
+
+.topbar {
+    display: grid;
+    grid-template-columns: 120px 1fr 220px;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 12px 15px;
+    border-bottom: 1px solid #1f242a;
+}
+
+.trophy {
+    font-size: 55px;
+    color: var(--gold);
+    text-align: center;
+    filter: drop-shadow(0 0 14px #d7aa3860);
+}
+
+.brand {
+    text-align: center;
+}
+
+.brand h1 {
+    margin: 0;
+    color: var(--gold);
+    font-size: clamp(28px, 4vw, 52px);
+    letter-spacing: 1px;
+}
+
+.brand p {
+    margin: 6px 0 0;
+    font-size: 18px;
+}
+
+.topActions {
+    display: grid;
+    gap: 8px;
+}
+
+
+/* ==========================================================
+   SECTION 2.2: APPLICATION BUTTONS
+========================================================== */
+
+.btn {
+    border: 1px solid #30343a;
+    border-radius: 8px;
+    background: linear-gradient(#181b1f, #101317);
+    color: white;
+    padding: 11px 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.btn:hover {
+    filter: brightness(1.12);
+}
+
+.btn.gold {
+    background: linear-gradient(#e2b83e, #af7d0f);
+    color: #111;
+    border-color: #f6d86d;
+}
+
+.btn.green {
+    background: linear-gradient(#2cc456, #168234);
+    border-color: #42db6b;
+}
+
+.btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================================
+   SECTION 2.3: TOURNAMENT SETUP AND PLAYER INPUT
+========================================================== */
+
+.panel {
+    background: linear-gradient(180deg, #0c1014, #07090c);
+    border: 1px solid #2b3036;
+    border-radius: 8px;
+    box-shadow: 0 12px 34px #0008;
+}
+
+.setup {
+    padding: 16px;
+    margin-top: 12px;
+}
+
+.setupGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+label {
+    display: block;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+input, select {
+    width: 100%;
+    background: #f7f8fa;
+    color: #18202a;
+    border: 0;
+    border-radius: 7px;
+    padding: 10px;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.names {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.nameCell {
+    background: #11161c;
+    border: 1px solid #272d34;
+    border-radius: 7px;
+    padding: 8px;
+}
+
+.nameCell small {
+    color: var(--muted);
+    display: block;
+    margin-bottom: 4px;
+}
+
+
+/* Used by JavaScript to hide application sections. */
+
+.hidden {
+    display: none !important;
+}
+
+.error {
+    color: #ff9f9f;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+
+/* ==========================================================
+   SECTION 2.4: TOURNAMENT INFORMATION BAR
+========================================================== */
+
+.infoBar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin: 12px 0;
+    border: 1px solid #2b3036;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #070a0d;
+}
+
+.info {
+    padding: 13px;
+    border-right: 1px solid #2b3036;
+}
+
+.info:last-child {
+    border: 0;
+}
+
+.info b {
+    display: block;
+    color: var(--gold);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.info span {
+    font-size: 18px;
+}
+
+
+/* ==========================================================
+   SECTION 2.5: DRAW STUDIO
+========================================================== */
+
+.studio {
+    position: relative;
+    min-height: 570px;
+    overflow: hidden;
+
+    background: radial-gradient(
+        circle at 50% 70%,
+        #203a56 0,
+        #0f2033 25%,
+        #08111c 52%,
+        #05080d 78%
+    );
+
+    border: 1px solid #30343a;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+
+/* Creates background studio lighting. */
+
+.studio:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(circle at 12% 45%, #ffffff18 0 4px, transparent 5px),
+        radial-gradient(circle at 23% 47%, #ffffff12 0 5px, transparent 6px),
+        radial-gradient(circle at 76% 44%, #ffffff14 0 5px, transparent 6px),
+        radial-gradient(circle at 89% 46%, #ffffff18 0 4px, transparent 5px);
+
+    background-size: 160px 110px;
+    opacity: .45;
+}
+
+
+/* ==========================================================
+   SECTION 2.6: DRAW MACHINE COMPONENTS
+========================================================== */
+
+.machines {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    align-items: flex-end;
+    position: relative;
+    z-index: 4;
+    flex-wrap: wrap;
+    padding-top: 10px;
+}
+
+.machine {
+    width: 400px;
+    height: 410px;
+    position: relative;
+}
+
+
+/* Circular draw machine cage. */
+
+.cage {
+    position: absolute;
+    left: 40px;
+    top: 10px;
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    border: 8px solid #62666a;
+
+    background: radial-gradient(
+        circle at 40% 35%, #ffffff12, #0003 68%
+    );
+
+    overflow: hidden;
+
+    box-shadow:
+        inset 0 0 30px #000c,
+        0 20px 35px #000b;
+}
+
+
+/* Creates the metal bars around the cage. */
+
+.cage:before,
+.cage:after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+
+    background: repeating-conic-gradient(
+        transparent 0deg 8deg,
+        #85888b 9deg 11deg,
+        transparent 12deg 18deg
+    );
+
+    opacity: .85;
+    z-index: 4;
+}
+
+.cage:after {
+    transform: rotate(6deg);
+    opacity: .55;
+}
+
+.rings {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+
+    background: repeating-radial-gradient(
+        circle,
+        transparent 0 22px,
+        #7d8083 23px 26px,
+        transparent 27px 38px
+    );
+
+    z-index: 3;
+    opacity: .85;
+}
+
+
+/* Rotates the draw machine. */
+
+.cage.spin {
+    animation: spin .62s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* Individual tournament balls. */
+
+.ball {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 32% 28%, #fff276, #f2ca16 58%, #9d6c00
+    );
+
+    color: #111;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 900;
+    z-index: 2;
+
+    box-shadow: 0 4px 8px #0008;
+}
+
+
+/* Animates the balls whilst the machine is rotating. */
+
+.cage.spin .ball {
+    animation: tumble .58s ease-in-out infinite alternate;
+}
+
+@keyframes tumble {
+
+    0% {
+        transform: translate(0,0) rotate(0);
+    }
+
+    30% {
+        transform: translate(44px,-28px) rotate(120deg);
+    }
+
+    65% {
+        transform: translate(-28px,-58px) rotate(250deg);
+    }
+
+    100% {
+        transform: translate(18px,25px) rotate(360deg);
+    }
+}
+
+
+/* Mechanical components of the draw machine. */
+
+.hub {
+    position: absolute;
+    left: 272px;
+    top: 116px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #777, #202225 70%);
+    z-index: 7;
+}
+
+.axle {
+    position: absolute;
+    left: 314px;
+    top: 133px;
+    width: 88px;
+    height: 18px;
+    border-radius: 9px;
+    background: linear-gradient(#8a8d90, #444);
+    z-index: 6;
+}
+
+.stand {
+    position: absolute;
+    right: 36px;
+    top: 130px;
+    width: 64px;
+    height: 230px;
+
+    background: linear-gradient(
+        100deg, #242629, #737679 50%, #242629
+    );
+
+    clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+    z-index: 5;
+}
+
+.base {
+    position: absolute;
+    left: 15px;
+    bottom: 15px;
+    width: 370px;
+    height: 25px;
+    border-radius: 10px;
+    background: linear-gradient(#74777a, #37393c);
+    box-shadow: 0 12px 20px #000a;
+}
+
+.chute {
+    position: absolute;
+    left: 20px;
+    bottom: 30px;
+    width: 180px;
+    height: 80px;
+    border-bottom: 16px solid #4d5053;
+    border-left: 10px solid transparent;
+    border-radius: 0 0 0 60px;
+    transform: rotate(-7deg);
+    z-index: 6;
+}
+
+.machineTag {
+    position: absolute;
+    bottom: 5px;
+    left: 135px;
+    background: #111;
+    border: 1px solid var(--gold);
+    padding: 8px 18px;
+    border-radius: 5px;
+    color: var(--gold2);
+    font-weight: 900;
+    z-index: 9;
+}
+
+
+/* ==========================================================
+   SECTION 2.7: BALL RELEASE ANIMATION
+========================================================== */
+
+.rollLane {
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    bottom: 17px;
+    height: 90px;
+    border-bottom: 16px solid #414448;
+    border-radius: 0 0 50% 50%;
+    z-index: 8;
+    display: none;
+}
+
+.rollLane.active {
+    display: block;
+}
+
+.rollBall {
+    position: absolute;
+    left: 2%;
+    top: 10px;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 32% 28%, #fff276, #f2ca16 58%, #9d6c00
+    );
+
+    color: #111;
+    font-size: 22px;
+    font-weight: 900;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 8px 18px #000b;
+}
+
+.rollLane.active .rollBall {
+    animation: roll 1.35s cubic-bezier(.17,.75,.26,1) forwards;
+}
+
+@keyframes roll {
+
+    0% {
+        left: 3%;
+        transform: rotate(0) scale(.7);
+        opacity: 0;
+    }
+
+    12% {
+        opacity: 1;
+    }
+
+    72% {
+        left: 72%;
+        transform: rotate(600deg) scale(1);
+    }
+
+    100% {
+        left: 48%;
+        transform: rotate(760deg) scale(1.12);
+    }
+}
+
+
+/* ==========================================================
+   SECTION 2.8: PLAYER REVEAL CARD
+========================================================== */
+
+.revealCard {
+    position: absolute;
+    left: 50%;
+    bottom: 5px;
+    transform: translateX(-50%);
+    width: 320px;
+    background: #080b0edd;
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    z-index: 12;
+    box-shadow: 0 16px 40px #000b;
+    display: none;
+}
+
+.revealCard.show {
+    display: block;
+    animation: cardIn .5s ease;
+}
+
+@keyframes cardIn {
+
+    from {
+        opacity: 0;
+        transform: translate(-50%,20px) scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%,0) scale(1);
+    }
+}
+
+.revealCard h3 {
+    margin: 0;
+    color: var(--gold);
+    font-size: 20px;
+}
+
+.revealBall {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    margin: 12px auto;
+
+    background: radial-gradient(
+        circle at 32% 28%, #fff276, #f2ca16 58%, #9d6c00
+    );
+
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: 900;
+}
+
+.revealName {
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.revealPool {
+    color: var(--gold2);
+    margin-top: 6px;
+}
+
+
+/* ==========================================================
+   SECTION 2.9: DRAW CONTROLS AND PROGRESS
+========================================================== */
+
+.controlGrid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.controlBox {
+    padding: 15px;
+}
+
+.controlBox h3 {
+    margin: 0 0 5px;
+    color: var(--gold);
+    text-align: center;
+}
+
+.controlBox p {
+    margin: 0 0 12px;
+    color: #c8ced5;
+    text-align: center;
+}
+
+.progress {
+    height: 18px;
+    background: #1b1e22;
+    border: 1px solid #34383d;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #20a33f, #34d15a);
+}
+
+
+/* ==========================================================
+   SECTION 2.10: RESULTS AND COMPLETED GROUPS
+========================================================== */
+
+.bottomGrid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.listPanel {
+    padding: 15px;
+}
+
+.listPanel h3 {
+    margin: 0 0 12px;
+    color: var(--gold);
+}
+
+.pairs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.pair {
+    display: grid;
+    grid-template-columns: 32px 1fr 22px 1fr 28px;
+    align-items: center;
+    background: #12161b;
+    border: 1px solid #292e34;
+    border-radius: 6px;
+    padding: 9px;
+}
+
+.check {
+    color: #29c457;
+    font-weight: 900;
+}
+
+.currentBox {
+    background: #12161b;
+    border-radius: 6px;
+    padding: 13px;
+    font-size: 18px;
+}
+
+.currentBox b {
+    color: var(--gold2);
+}
+
+.footerActions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+
+/* ==========================================================
+   SECTION 2.11: RESPONSIVE APPLICATION LAYOUT
+========================================================== */
+
+@media (max-width: 900px) {
+
+    .topbar {
+        grid-template-columns: 70px 1fr;
+    }
+
+    .topActions {
+        grid-column: 1/-1;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .infoBar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .controlGrid,
+    .bottomGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .pairs {
+        grid-template-columns: 1fr;
+    }
+
+    .machine {
+        transform: scale(.78);
+        transform-origin: top center;
+        margin-bottom: -75px;
+    }
+
+    .studio {
+        min-height: 800px;
+    }
+
+    .revealCard {
+        bottom: 10px;
+    }
+}
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.shell {
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.studio {
+    width: 100%;
+}
+
+@media (max-width: 1200px) {
+
+    .machines {
+        gap: 8px;
+    }
+
+    .machine {
+        width: 340px;
+        height: 370px;
+        transform: scale(.9);
+        transform-origin: top center;
+        margin-bottom: -35px;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .shell {
+        width: 100%;
+        padding: 6px;
+    }
+
+    .topbar {
+        grid-template-columns: 54px 1fr;
+        gap: 6px;
+        padding: 6px;
+    }
+
+    .trophy {
+        font-size: 36px;
+    }
+
+    .brand h1 {
+        font-size: 24px;
+    }
+
+    .brand p {
+        font-size: 13px;
+    }
+
+    .topActions {
+        grid-column: 1/-1;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .infoBar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .info {
+        padding: 9px;
+    }
+
+    .info span {
+        font-size: 14px;
+    }
+
+    .studio {
+        min-height: auto;
+        padding: 8px;
+    }
+
+    .machines {
+        display: grid;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 0;
+    }
+
+    .machine {
+        width: 320px;
+        height: 330px;
+        transform: scale(.78);
+        transform-origin: top center;
+        margin-bottom: -70px;
+    }
+
+    .revealCard {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        transform: none;
+        width: min(94%, 340px);
+        margin: 10px auto 0;
+    }
+
+    .revealCard.show {
+        display: block;
+        animation: cardMobile .45s ease;
+    }
+
+    @keyframes cardMobile {
+
+        from {
+            opacity: 0;
+            transform: translateY(15px) scale(.96);
+        }
+
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    .rollLane {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        width: 94%;
+        margin: 0 auto 8px;
+    }
+
+    .controlGrid,
+    .bottomGrid,
+    .pairs,
+    .actions {
+        grid-template-columns: 1fr;
+    }
+
+    .footerActions {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .machine {
+        width: 290px;
+        transform: scale(.68);
+        margin-bottom: -100px;
+    }
+
+    .footerActions,
+    .infoBar {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================
+   SECTION 2.12: EXCEL IMPORT PANEL
+========================================================== */
+
+.importPanel {
+    margin-top: 12px;
+    padding: 14px;
+    background: #11161c;
+    border: 1px solid #343a41;
+    border-radius: 8px;
+}
+
+.importPanel textarea {
+    width: 100%;
+    min-height: 180px;
+    resize: vertical;
+    background: #f7f8fa;
+    color: #17202a;
+    border: 0;
+    border-radius: 7px;
+    padding: 11px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+}
+
+.importPanel small {
+    display: block;
+    color: #aeb6bf;
+    margin-top: 9px;
+    line-height: 1.4;
+}
+
+
+/* ==========================================================
+   SECTION 2.13: PRESENTATION MODE
+========================================================== */
+
+body.presentationFit {
+    overflow: hidden !important;
+}
+
+body.presentationFit .shell {
+    position: fixed;
+    left: 0;
+    top: 0;
+    margin: 0;
+    transform-origin: top left;
+    width: 1500px;
+    max-width: none;
+    padding: 8px;
+}
+
+body.presentationFit #setup {
+    display: none !important;
+}
+
+body.presentationFit .topbar {
+    padding-top: 4px;
+    padding-bottom: 7px;
+}
+
+body.presentationFit .brand h1 {
+    font-size: 34px;
+}
+
+body.presentationFit .brand p {
+    font-size: 14px;
+}
+
+body.presentationFit .infoBar {
+    margin: 6px 0;
+}
+
+body.presentationFit .info {
+    padding: 8px;
+}
+
+body.presentationFit .studio {
+    min-height: 430px;
+    padding: 8px;
+}
+
+body.presentationFit .machine {
+    transform: scale(.78);
+    transform-origin: top center;
+    margin-bottom: -72px;
+}
+
+body.presentationFit .controlGrid {
+    margin-top: 7px;
+    gap: 7px;
+}
+
+body.presentationFit .controlBox {
+    padding: 9px;
+}
+
+body.presentationFit .controlBox p {
+    margin-bottom: 6px;
+}
+
+body.presentationFit .bottomGrid {
+    margin-top: 7px;
+    gap: 7px;
+}
+
+body.presentationFit .listPanel {
+    padding: 9px;
+}
+
+body.presentationFit .footerActions {
+    margin-top: 7px;
+}
+
+
+/* ==========================================================
+   SECTION 2.14: LIVE GROUPS DISPLAY
+========================================================== */
+
+.studioLayout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 18px;
+    min-height: 530px;
+    position: relative;
+    z-index: 2;
+}
+
+.liveGroupsPanel {
+    align-self: stretch;
+    background: linear-gradient(180deg, #0d1116, #080b0f);
+    border: 1px solid #343a40;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 12px 30px #0008;
+    overflow: hidden;
+}
+
+.liveGroupsHeader {
+    color: var(--gold);
+    font-weight: 900;
+    letter-spacing: .6px;
+    text-align: left;
+    border-bottom: 1px solid #343a40;
+    padding: 4px 2px 10px;
+    margin-bottom: 10px;
+}
+
+.liveGroups {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 470px;
+    overflow-y: auto;
+    padding-right: 3px;
+}
+
+.liveGroupCard {
+    background: #13181e;
+    border: 1px solid #2b3138;
+    border-left: 4px solid var(--gold);
+    border-radius: 6px;
+    padding: 9px 10px;
+    text-align: left;
+    animation: liveGroupIn .4s ease;
+}
+
+.liveGroupCard strong {
+    color: var(--gold2);
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.liveGroupCard span {
+    display: block;
+    padding: 2px 0;
+    font-size: 15px;
+}
+
+@keyframes liveGroupIn {
+
+    from {
+        opacity: 0;
+        transform: translateX(-18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.drawVisual {
+    min-width: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.drawVisual .machines {
+    width: 100%;
+}
+
+@media (max-width: 1000px) {
+
+    .studioLayout {
+        grid-template-columns: 220px 1fr;
+        gap: 10px;
+    }
+
+    .liveGroups {
+        max-height: 430px;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .studioLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .liveGroupsPanel {
+        order: 2;
+    }
+
+    .drawVisual {
+        order: 1;
+    }
+
+    .liveGroups {
+        max-height: none;
+    }
+}
+
+body.presentationFit .studioLayout {
+    grid-template-columns: 250px 1fr;
+    gap: 10px;
+    min-height: 420px;
+}
+
+body.presentationFit .liveGroups {
+    max-height: 395px;
+}
+
+
+/* Positions the completed groups to the right. */
+
+.studioLayout {
+    grid-template-columns: 1fr 320px !important;
+}
+
+.liveGroupsPanel {
+    order: 2;
+}
+
+.drawVisual {
+    order: 1;
+}
+
+.liveGroups {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 6px !important;
+    max-height: none !important;
+    overflow: visible !important;
+    align-content: start;
+}
+
+.liveGroupCard {
+    padding: 6px 7px !important;
+    min-height: 0;
+}
+
+.liveGroupCard strong {
+    font-size: 12px !important;
+    margin-bottom: 3px !important;
+}
+
+.liveGroupCard span {
+    font-size: 12px !important;
+    line-height: 1.15;
+    padding: 1px 0 !important;
+}
+
+body.presentationFit .studioLayout {
+    grid-template-columns: 1fr 300px !important;
+}
+
+body.presentationFit .liveGroups {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+}
+
+@media (max-width: 1100px) {
+
+    .studioLayout {
+        grid-template-columns: 1fr 260px !important;
+    }
+
+    .liveGroups {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .studioLayout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .drawVisual {
+        order: 1 !important;
+    }
+
+    .liveGroupsPanel {
+        order: 2 !important;
+    }
+
+    .liveGroups {
+        grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+    }
+}
+
+.singleMachine {
+    margin: 0 auto;
+}
+
+.machines {
+    justify-content: center !important;
+}
+
+
+/* ==========================================================
+   SECTION 3: PERSONAL WEBSITE THEME
+
+   Overrides the original application colours with the
+   metallic blue and red theme of the personal website.
+========================================================== */
+
+body {
+    background: radial-gradient(
+        ellipse at top, #162633 0%, #0b1118 52%
+    );
+
+    color: var(--text-colour);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+.shell {
+    width: min(1500px, 100%);
+    padding: 20px;
+}
+
+
+/* ==========================================================
+   SECTION 3.1: BACK TO PROJECTS LINK
+
+   Replaces the original website header and navigation.
+========================================================== */
+
+.back-projects {
+    display: inline-block;
+    color: var(--heading-colour);
+    text-decoration: none;
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.back-projects:hover {
+    color: var(--hover-colour);
+}
+
+
+/* ==========================================================
+   SECTION 3.2: TOURNAMENT TITLE
+========================================================== */
+
+.topbar {
+    grid-template-columns: 72px minmax(0,1fr) 220px;
+    border-bottom: 1px solid var(--border-colour);
+    padding: 8px 0 18px;
+}
+
+.trophy {
+    font-size: 44px;
+    color: var(--heading-colour);
+    filter: none;
+}
+
+.brand {
+    text-align: left;
+}
+
+.brand h1 {
+    color: var(--heading-colour);
+    font-size: clamp(25px, 3.3vw, 44px);
+    letter-spacing: -.02em;
+    line-height: 1.15;
+}
+
+.brand p {
+    font-size: 15px;
+    color: var(--secondary-text);
+}
+
+
+/* ==========================================================
+   SECTION 3.3: THEMED APPLICATION BUTTONS
+========================================================== */
+
+.btn {
+    background: linear-gradient(
+        135deg, var(--card-colour), var(--header-colour)
+    );
+
+    border: 1px solid var(--border-colour);
+    color: var(--text-colour);
+    border-radius: 8px;
+    min-height: 42px;
+    padding: 10px 13px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    transition:
+        border-color .2s,
+        box-shadow .2s,
+        background .2s;
+}
+
+.btn:hover:not(:disabled) {
+    filter: none;
+    border-color: var(--accent-colour);
+    box-shadow: 0 0 15px var(--red-glow);
+}
+
+.btn.gold {
+    background: linear-gradient(145deg, #294158, #142635);
+    color: var(--text-colour);
+    border-color: #50728f;
+}
+
+
+/* Main action buttons use the red website accent. */
+
+.btn.green {
+    background: linear-gradient(135deg, #bf2f3c, #8e2130);
+    border-color: var(--accent-colour);
+    color: #fff;
+}
+
+.btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+:focus-visible {
+    outline: 2px solid var(--hover-colour);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   SECTION 3.4: THEMED CARDS AND INPUT FIELDS
+========================================================== */
+
+.panel {
+    background: linear-gradient(
+        160deg, var(--header-colour), var(--background-colour)
+    );
+
+    border: 1px solid var(--border-colour);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px #0004;
+}
+
+.setup {
+    padding: 22px;
+    margin-top: 18px;
+}
+
+.setup h2 {
+    font-size: 23px;
+    border-bottom: 2px solid var(--accent-colour);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+label {
+    color: var(--heading-colour);
+    letter-spacing: .5px;
+}
+
+input, select, .importPanel textarea {
+    background: #0b151f;
+    color: var(--text-colour);
+    border: 1px solid var(--border-colour);
+    border-radius: 7px;
+    padding: 11px;
+    min-width: 0;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8299ad;
+    opacity: 1;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--heading-colour);
+    outline-offset: 1px;
+}
+
+select option {
+    background: var(--header-colour);
+    color: var(--text-colour);
+}
+
+.nameCell,
+.importPanel {
+    background: var(--card-colour);
+    border: 1px solid var(--border-colour);
+}
+
+.nameCell {
+    padding: 10px;
+}
+
+.nameCell small,
+.importPanel small {
+    color: var(--secondary-text);
+}
+
+.error {
+    color: var(--hover-colour);
+}
+
+.infoBar {
+    background: var(--header-colour);
+    border: 1px solid var(--border-colour);
+    border-radius: 10px;
+}
+
+.info {
+    border-color: var(--border-colour);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.info b {
+    color: var(--heading-colour);
+}
+
+
+/* ==========================================================
+   SECTION 3.5: THEMED DRAW STUDIO AND METALLIC BALLS
+========================================================== */
+
+.studio {
+    background: radial-gradient(
+        ellipse at 35% 50%,
+        #24445c,
+        #122536 45%,
+        #0b1118 82%
+    );
+
+    border: 1px solid var(--border-colour);
+}
+
+.ball,
+.rollBall,
+.revealBall {
+    background: radial-gradient(
+        circle at 32% 28%,
+        #f4f8fc,
+        #9cbad1 52%,
+        #3f617b 100%
+    );
+
+    color: #0b1118;
+}
+
+.cage {
+    border-color: #7893a7;
+}
+
+.machineTag {
+    background: var(--background-colour);
+    border-color: var(--border-colour);
+    color: var(--heading-colour);
+}
+
+.revealCard {
+    background: #101e2bf2;
+    border: 2px solid var(--accent-colour);
+
+    box-shadow:
+        0 12px 35px #0008,
+        0 0 18px var(--red-glow);
+}
+
+.revealName {
+    overflow-wrap: anywhere;
+}
+
+.liveGroupsPanel {
+    background: linear-gradient(
+        180deg, var(--header-colour), var(--background-colour)
+    );
+
+    border-color: var(--border-colour);
+}
+
+.liveGroupsHeader {
+    color: var(--heading-colour);
+    border-color: var(--border-colour);
+}
+
+.liveGroupCard {
+    background: var(--card-colour);
+    border-color: var(--border-colour);
+    border-left-color: var(--accent-colour);
+    overflow-wrap: anywhere;
+}
+
+.liveGroupCard strong {
+    color: var(--heading-colour);
+}
+
+.controlBox h3,
+.listPanel h3 {
+    color: var(--heading-colour);
+}
+
+.controlBox p {
+    color: var(--secondary-text);
+}
+
+.progress {
+    background: var(--background-colour);
+    border-color: var(--border-colour);
+}
+
+.progressFill {
+    background: linear-gradient(
+        90deg, #a82836, var(--accent-colour)
+    );
+}
+
+.pair,
+.currentBox {
+    background: var(--card-colour);
+    border: 1px solid var(--border-colour);
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.pair {
+    grid-template-columns:
+        28px minmax(0,1fr) 18px minmax(0,1fr) 18px;
+}
+
+.check {
+    color: var(--green);
+}
+
+.currentBox b {
+    color: var(--heading-colour);
+}
+
+
+/* ==========================================================
+   SECTION 3.6: APPLICATION FOOTER
+========================================================== */
+
+.site-footer {
+    margin-top: 24px;
+    text-align: center;
+    color: var(--secondary-text);
+    border-top: 1px solid var(--border-colour);
+    padding: 18px;
+    font-size: 13px;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+
+/* Hide the return link and footer during presentation mode. */
+
+body.presentationFit .back-projects,
+body.presentationFit .site-footer {
+    display: none;
+}
+
+
+/* ==========================================================
+   SECTION 3.7: RESPONSIVE THEME OVERRIDES
+========================================================== */
+
+@media (max-width: 900px) {
+
+    .topbar {
+        grid-template-columns: 55px minmax(0,1fr);
+    }
+
+    .brand h1 {
+        font-size: clamp(24px, 4.5vw, 36px);
+    }
+
+    .topActions {
+        grid-column: 1/-1;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .shell {
+        padding: 10px;
+    }
+
+    .setup {
+        padding: 14px;
+    }
+
+    .topbar {
+        gap: 10px;
+    }
+
+    .trophy {
+        font-size: 32px;
+    }
+
+    .setupGrid,
+    .names,
+    .actions {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .studioLayout {
+        min-height: 0;
+    }
+
+    .studio {
+        padding: 10px;
+    }
+
+    .liveGroupsPanel {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .machine {
+        width: 280px;
+        transform: scale(.63);
+        margin-bottom: -110px;
+    }
+
+    .topActions {
+        grid-template-columns: 1fr;
+    }
+
+    .liveGroups {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+/* Respects reduced motion accessibility settings. */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .btn,
+    .cage.spin,
+    .cage.spin .ball,
+    .rollLane.active .rollBall,
+    .revealCard.show,
+    .liveGroupCard {
+        animation: none;
+        transition: none;
+    }
+}
+
+</style>
+
+</head>
+
+
+<!-- ==========================================================
+     WEBSITE BODY
+========================================================== -->
+
+<body>
+
+<div class="shell">
+
+
+    <!-- ======================================================
+         SECTION 4: RETURN TO PROJECTS
+
+         The main website header has been removed.
+
+         This link allows users to return to the Projects page.
+    ======================================================= -->
+
+    <a class="back-projects" href="projects.html">
+        ← Back to Projects
+    </a>
+
+
+    <!-- ======================================================
+         TOURNAMENT APPLICATION HEADER
+    ======================================================= -->
+
+    <div class="topbar">
+
+        <div class="trophy">🏆</div>
+
+        <div class="brand">
+
+            <h1>Tournament Manager</h1>
+
+            <p>Create and present live tournament draws</p>
+
+        </div>
+
+        <div class="topActions">
+
+            <button type="button"
+                    class="btn"
+                    onclick="toggleFull()">
+
+                🖥 Presentation Mode
+
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    onclick="backSetup()">
+
+                ✕ Exit Draw
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================================
+         SECTION 5: TOURNAMENT SETUP AND PLAYER IMPORT
+    ======================================================= -->
+
+    <section id="setup" class="panel setup">
+
+        <h2 style="color:var(--gold);margin-top:0">
+            Create your draw
+        </h2>
+
+
+        <!-- SECTION 5.1: TOURNAMENT CONFIGURATION -->
+
+        <div class="setupGrid">
+
+            <div>
+
+                <label>Competition</label>
+
+                <input id="event"
+                       value="Weekend Pairs Cup">
+
+            </div>
+
+            <div>
+
+                <label>Players</label>
+
+                <input id="count"
+                       type="number"
+                       min="2"
+                       max="100"
+                       value="14">
+
+            </div>
+
+            <div>
+
+                <label>Group size</label>
+
+                <input id="gsize"
+                       type="number"
+                       min="2"
+                       value="2">
+
+            </div>
+
+            <div>
+
+                <label>Pools</label>
+
+                <select id="poolCount">
+
+                    <option value="1">
+                        1 — all random
+                    </option>
+
+                    <option value="2" selected>
+                        2 — split evenly
+                    </option>
+
+                    <option value="3">
+                        3 pools
+                    </option>
+
+                    <option value="4">
+                        4 pools
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label>Pool assignment</label>
+
+                <select id="poolMethod">
+
+                    <option value="alternate">
+                        Alternate players between pools
+                    </option>
+
+                    <option value="halves" selected>
+                        Top half → Pool A, bottom half → Pool B
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label>Speed</label>
+
+                <select id="speed">
+
+                    <option value="900">Fast</option>
+
+                    <option value="1500" selected>TV style</option>
+
+                    <option value="2300">Dramatic</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- Displays validation messages. -->
+
+        <div id="error" class="error"></div>
+
+
+        <!-- SECTION 5.2: PLAYER MANAGEMENT BUTTONS -->
+
+        <div class="actions">
+
+            <button type="button"
+                    class="btn gold"
+                    onclick="makeNames()">
+
+                Create Name List
+
+            </button>
+
+            <button type="button"
+                    class="btn gold"
+                    onclick="toggleImport()">
+
+                📋 Import from Excel
+
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    onclick="loadSaved()">
+
+                Load Saved Names
+
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    onclick="clearSaved()">
+
+                Clear Saved
+
+            </button>
+
+        </div>
+
+
+        <!-- SECTION 5.3: EXCEL IMPORT PANEL -->
+
+        <div id="importPanel" class="importPanel hidden">
+
+            <label>
+                Paste two Excel columns: Position/Number, then Name
+            </label>
+
+            <textarea id="excelPaste"
+                      placeholder="1&#9;John Smith&#10;2&#9;Sarah Jones&#10;3&#9;Michael Brown"></textarea>
+
+            <div class="actions">
+
+                <button type="button"
+                        class="btn green"
+                        onclick="importExcelPaste()">
+
+                    Import pasted players
+
+                </button>
+
+                <button type="button"
+                        class="btn"
+                        onclick="toggleImport()">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+            <small>
+                Copy directly from Excel with no headings.
+                Example: <b>1 [tab] John Smith</b>.
+                Rows are sorted by position.
+                The first half goes into Pool A and the second
+                half into Pool B.
+            </small>
+
+        </div>
+
+
+        <!-- SECTION 5.4: DYNAMIC PLAYER NAME LIST -->
+
+        <div id="names" class="names"></div>
+
+
+        <!-- SECTION 5.5: START DRAW BUTTON -->
+
+        <div class="actions">
+
+            <button type="button"
+                    class="btn green"
+                    onclick="startDraw()">
+
+                ▶ Start Draw
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         SECTION 6: LIVE DRAW STUDIO AND RESULTS
+
+         This section remains hidden until Start Draw is clicked.
+    ======================================================= -->
+
+    <section id="app" class="hidden">
+
+
+        <!-- SECTION 6.1: TOURNAMENT INFORMATION -->
+
+        <div class="infoBar">
+
+            <div class="info">
+
+                <b>COMPETITION</b>
+
+                <span id="iEvent">-</span>
+
+            </div>
+
+            <div class="info">
+
+                <b>DRAW TYPE</b>
+
+                <span id="iType">-</span>
+
+            </div>
+
+            <div class="info">
+
+                <b>POOLS</b>
+
+                <span id="iPools">-</span>
+
+            </div>
+
+            <div class="info">
+
+                <b>PLAYERS</b>
+
+                <span id="iPlayers">-</span>
+
+            </div>
+
+            <div class="info">
+
+                <b>STATUS</b>
+
+                <span id="iStatus">Ready</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- SECTION 6.2: ANIMATED DRAW MACHINE -->
+
+        <div id="studio" class="studio panel">
+
+            <div class="studioLayout">
+
+                <div class="drawVisual">
+
+                    <!-- JavaScript generates the draw machine. -->
+
+                    <div id="machines" class="machines"></div>
+
+
+                    <!-- Ball release animation. -->
+
+                    <div id="rollLane" class="rollLane">
+
+                        <div id="rollBall" class="rollBall"></div>
+
+                    </div>
+
+
+                    <!-- Information for the player drawn. -->
+
+                    <div id="revealCard" class="revealCard">
+
+                        <h3>BALL DRAWN</h3>
+
+                        <div id="revealBall" class="revealBall"></div>
+
+                        <div id="revealName" class="revealName"></div>
+
+                        <div id="revealPool" class="revealPool"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Completed groups alongside the draw machine. -->
+
+                <aside class="liveGroupsPanel">
+
+                    <div class="liveGroupsHeader">
+                        COMPLETED GROUPS
+                    </div>
+
+                    <div id="liveGroups" class="liveGroups"></div>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+
+        <!-- SECTION 6.3: TOURNAMENT DRAW CONTROLS -->
+
+        <div class="controlGrid">
+
+
+            <!-- MANUAL DRAW CONTROLS -->
+
+            <div class="panel controlBox">
+
+                <h3>MANUAL CONTROLS</h3>
+
+                <p>Run the draw step by step</p>
+
+                <div class="actions">
+
+                    <button type="button"
+                            id="mixBtn"
+                            class="btn"
+                            onclick="manualMix()">
+
+                        ⟳ Mix Balls
+
+                    </button>
+
+                    <button type="button"
+                            id="drawBtn"
+                            class="btn"
+                            onclick="manualDraw()"
+                            disabled>
+
+                        ☝ Draw Next Ball
+
+                    </button>
+
+                    <button type="button"
+                            id="confirmBtn"
+                            class="btn"
+                            onclick="confirmGroup()"
+                            disabled>
+
+                        ✓ Confirm Group
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- AUTOMATED DRAW CONTROLS -->
+
+            <div class="panel controlBox">
+
+                <h3>AUTOMATED DRAW</h3>
+
+                <p>Sit back and watch the draw</p>
+
+                <button type="button"
+                        id="autoBtn"
+                        class="btn green"
+                        onclick="autoDraw()">
+
+                    ▶ Start Automatic Draw
+
+                </button>
+
+                <button type="button"
+                        id="pauseBtn"
+                        class="btn"
+                        onclick="pauseAuto()"
+                        disabled
+                        style="margin-top:9px;width:100%">
+
+                    Ⅱ Pause
+
+                </button>
+
+            </div>
+
+
+            <!-- DRAW PROGRESS -->
+
+            <div class="panel controlBox">
+
+                <h3>DRAW PROGRESS</h3>
+
+                <p id="progressText">
+                    0 groups drawn
+                </p>
+
+                <div class="progress">
+
+                    <div id="progressFill"
+                         class="progressFill"></div>
+
+                </div>
+
+                <p style="text-align:left;margin-top:14px">
+
+                    <b style="color:var(--gold)">
+                        REMAINING
+                    </b>
+
+                    <br>
+
+                    <span id="remainingText">-</span>
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- SECTION 6.4: COMPLETED GROUPS AND CURRENT DRAW -->
+
+        <div class="bottomGrid">
+
+            <div class="panel listPanel">
+
+                <h3>— COMPLETED GROUPS</h3>
+
+                <div id="pairs" class="pairs"></div>
+
+            </div>
+
+            <div class="panel listPanel">
+
+                <h3>— CURRENT DRAW</h3>
+
+                <div id="currentBox" class="currentBox">
+                    Waiting to begin
+                </div>
+
+                <h3 style="margin-top:18px">
+                    — NEXT
+                </h3>
+
+                <div class="currentBox">
+
+                    Next ball from
+
+                    <b id="nextPoolText">-</b>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SECTION 6.5: SAVE AND EXPORT CONTROLS -->
+
+        <div class="footerActions">
+
+            <button type="button"
+                    class="btn"
+                    onclick="sameAgain()">
+
+                ▣ New Draw
+
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    onclick="saveDraw()">
+
+                💾 Save Draw
+
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    onclick="saveAsPDF()">
+
+                📄 Save as PDF
+
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    onclick="printDraw()">
+
+                🖨 Print Draw
+
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    onclick="copyResults()">
+
+                📋 Copy Results for Excel
+
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    onclick="backSetup()">
+
+                ⚙ Settings
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Application footer. -->
+
+    <footer class="site-footer">
+
+        <p>
+            Tony Aplin | Data, Football, Golf &amp; Development
+        </p>
+
+    </footer>
+
+</div>
+
+
+<!-- ==========================================================
+     SECTION 7: JAVASCRIPT APPLICATION
+
+     CONTENTS
+     ----------------------------------------------------------
+     7.1  - Application variables
+     7.2  - Pool assignment and validation
+     7.3  - Player name generation
+     7.4  - Excel import
+     7.5  - Save and load player information
+     7.6  - Randomisation and start draw
+     7.7  - Draw machine generation
+     7.8  - Draw control functions
+     7.9  - Live results and progress
+     7.10 - Reset and return to settings
+     7.11 - Presentation mode
+     7.12 - Save and export results
+     7.13 - Celebration animations
+     7.14 - Application initialisation
+========================================================== -->
+
+<script>
+
+
+// ==========================================================
+// SECTION 7.1: APPLICATION VARIABLES
+// ==========================================================
+
+// Shortcut for retrieving an HTML element by ID.
+
+const $ = id => document.getElementById(id);
+
+// Creates a delay for the draw animations.
+
+const wait = ms =>
+    new Promise(r => setTimeout(r, ms));
+
+
+// Stores the current tournament information.
+
+let players = [],
+    pools = [],
+    current = [],
+    completed = [],
+    groupSize = 2,
+    poolCount = 2,
+    speed = 1500,
+    nextPool = 0,
+    mixed = false,
+    running = false,
+    paused = false;
+
+let importedPositions = [];
+
+
+// ==========================================================
+// SECTION 7.2: POOL ASSIGNMENT AND VALIDATION
+// ==========================================================
+
+function poolIndexForPlayer(i, total, poolsCount, method) {
+
+    if (poolsCount === 1) return 0;
+
+    if (method === 'halves' && poolsCount === 2) {
+
+        return i < Math.ceil(total / 2) ? 0 : 1;
+
+    }
+
+    return i % poolsCount;
+}
+
+
+// Checks that the tournament settings are valid.
+
+function validate() {
+
+    const n = +$('count').value;
+    const g = +$('gsize').value;
+    const p = +$('poolCount').value;
+
+    let e = '';
+
+    if (n < 2 || n > 100) {
+
+        e = 'Choose 2–100 players.';
+
+    } else if (g < 2 || g > Math.floor(n / 2)) {
+
+        e = 'Group size must be between 2 and 50% of players.';
+
+    } else if (n % g) {
+
+        e = `${n} players cannot divide evenly into groups of ${g}.`;
+
+    } else if (p > g) {
+
+        e = 'Pools cannot exceed group size.';
+
+    } else if (p > 1 && n % p) {
+
+        e = `${n} players cannot split evenly into ${p} pools.`;
+
+    }
+
+    $('error').textContent = e;
+
+    return !e;
+}
+
+
+// Escapes user-entered text before inserting it into HTML.
+
+function escapeAttr(value) {
+
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+}
+
+
+// ==========================================================
+// SECTION 7.3: PLAYER NAME GENERATION
+// ==========================================================
+
+function makeNames() {
+
+    if (!validate()) return;
+
+    const existing = [
+        ...document.querySelectorAll('input[data-player]')
+    ].map(x => x.value);
+
+    const n = Number($('count').value);
+    const p = Number($('poolCount').value);
+    const method = $('poolMethod').value;
+
+    const box = $('names');
+
+    box.innerHTML = '';
+
+    for (let i = 0; i < n; i++) {
+
+        const poolIndex = poolIndexForPlayer(i, n, p, method);
+
+        const position = importedPositions[i] || (i + 1);
+
+        const poolLabel = p === 1
+            ? 'Random Pool'
+            : 'Pool ' + String.fromCharCode(65 + poolIndex);
+
+        box.insertAdjacentHTML(
+            'beforeend',
+
+            `<div class="nameCell">
+
+                <small>
+                    Position ${escapeAttr(position)} — ${poolLabel}
+                </small>
+
+                <input data-player="true"
+                       data-position="${escapeAttr(position)}"
+                       id="player${i}"
+                       value="${escapeAttr(existing[i] || '')}"
+                       placeholder="Enter player name">
+
+            </div>`
+        );
+
+    }
+}
+
+
+// ==========================================================
+// SECTION 7.4: EXCEL IMPORT
+// ==========================================================
+
+function toggleImport() {
+
+    const panel = $('importPanel');
+
+    panel.classList.toggle('hidden');
+
+    if (!panel.classList.contains('hidden')) {
+
+        setTimeout(() => $('excelPaste').focus(), 50);
+
+    }
+}
+
+
+// Converts Excel rows into JavaScript objects.
+
+function parseExcelRows(raw) {
+
+    return raw.split(/\r?\n/)
+
+        .map(line => line.trimEnd())
+
+        .filter(line => line.trim())
+
+        .map(line => {
+
+            let parts = line.split('\t');
+
+            if (parts.length < 2) {
+
+                parts = line.split(/,(.+)/)
+                    .filter(x => x !== undefined);
+
+            }
+
+            const first = String(parts[0] || '').trim();
+
+            const name = parts.slice(1)
+                .join(parts.length > 2 ? '\t' : '')
+                .trim();
+
+            const position = Number(first);
+
+            return { position, name };
+
+        })
+
+        .filter(row =>
+            Number.isFinite(row.position) && row.name
+        );
+}
+
+
+// Imports and sorts the player names.
+
+function importExcelPaste() {
+
+    const raw = $('excelPaste').value;
+
+    const rows = parseExcelRows(raw);
+
+    if (!rows.length) {
+
+        $('error').textContent =
+            'No valid rows found. Copy column 1 as position/number and column 2 as name, then paste again.';
+
+        return;
+
+    }
+
+    rows.sort((a, b) => a.position - b.position);
+
+    importedPositions = rows.map(row => row.position);
+
+    $('count').value = rows.length;
+
+    $('poolCount').value = '2';
+
+    $('poolMethod').value = 'halves';
+
+
+    // Ensures that the selected group size remains valid.
+
+    let g = Number($('gsize').value);
+
+    if (
+        g < 2 ||
+        g > Math.floor(rows.length / 2) ||
+        rows.length % g !== 0
+    ) {
+
+        $('gsize').value = '2';
+
+    }
+
+    $('error').textContent = '';
+
+    makeNames();
+
+    rows.forEach((row, i) => {
+
+        const input = $('player' + i);
+
+        if (input) {
+
+            input.value = row.name;
+
+            input.dataset.position = String(row.position);
+
+        }
+
+    });
+
+    $('importPanel').classList.add('hidden');
+
+    $('excelPaste').value = '';
+
+    $('error').textContent =
+        `Imported ${rows.length} players. Top half is in Pool A and bottom half is in Pool B.`;
+
+}
+
+
+// ==========================================================
+// SECTION 7.5: SAVE AND LOAD PLAYER INFORMATION
+// ==========================================================
+
+// Saves tournament setup within browser LocalStorage.
+
+function saveSetup() {
+
+    localStorage.setItem(
+
+        'studioDraw',
+
+        JSON.stringify({
+
+            event: $('event').value,
+
+            count: $('count').value,
+
+            gsize: $('gsize').value,
+
+            poolCount: $('poolCount').value,
+
+            speed: $('speed').value,
+
+            poolMethod: $('poolMethod').value,
+
+            positions: [
+                ...document.querySelectorAll('input[data-player]')
+            ].map(x => x.dataset.position || ''),
+
+            names: [
+                ...document.querySelectorAll('input[data-player]')
+            ].map(x => x.value)
+
+        })
+
+    );
+
+}
+
+
+// Restores a previously saved tournament.
+
+function loadSaved() {
+
+    const r = localStorage.getItem('studioDraw');
+
+    if (!r) {
+
+        $('error').textContent = 'No saved names found.';
+
+        return;
+
+    }
+
+    const d = JSON.parse(r);
+
+    for (const k of [
+        'event',
+        'count',
+        'gsize',
+        'poolCount',
+        'speed',
+        'poolMethod'
+    ]) {
+
+        if (d[k] != null) $(k).value = d[k];
+
+    }
+
+    importedPositions =
+        (d.positions || []).map(x => x || null);
+
+    makeNames();
+
+    setTimeout(() =>
+
+        d.names?.forEach((v, i) => {
+
+            if ($('player' + i)) {
+
+                $('player' + i).value = v;
+
+            }
+
+        }), 0
+
+    );
+
+}
+
+
+// Removes the saved tournament setup.
+
+function clearSaved() {
+
+    localStorage.removeItem('studioDraw');
+
+    $('error').textContent = 'Saved information cleared.';
+
+}
+
+
+// ==========================================================
+// SECTION 7.6: RANDOMISATION AND START DRAW
+// ==========================================================
+
+// Randomises the order of players within a pool.
+
+function shuffle(a) {
+
+    a = [...a];
+
+    for (let i = a.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [a[i], a[j]] = [a[j], a[i]];
+
+    }
+
+    return a;
+}
+
+
+// Initialises a new tournament draw.
+
+function startDraw() {
+
+    if (!validate()) return;
+
+    const inputs = [
+        ...document.querySelectorAll('input[data-player]')
+    ];
+
+    if (inputs.length !== +$('count').value) {
+
+        $('error').textContent = 'Press Create Name List first.';
+
+        return;
+
+    }
+
+    players = inputs.map((x, i) =>
+        x.value.trim() || `Player ${i + 1}`
+    );
+
+    groupSize = +$('gsize').value;
+
+    poolCount = +$('poolCount').value;
+
+    speed = +$('speed').value;
+
+    pools = Array.from(
+        { length: poolCount },
+        () => []
+    );
+
+    const method = $('poolMethod').value;
+
+    players.forEach((x, i) => {
+
+        pools[
+            poolIndexForPlayer(
+                i,
+                players.length,
+                poolCount,
+                method
+            )
+        ].push(x);
+
+    });
+
+    pools = pools.map(shuffle);
+
+    current = [];
+    completed = [];
+    nextPool = 0;
+    mixed = false;
+    running = false;
+    paused = false;
+
+    saveSetup();
+
+    $('setup').classList.add('hidden');
+
+    $('app').classList.remove('hidden');
+
+    $('iEvent').textContent = $('event').value;
+
+    $('iType').textContent =
+        groupSize === 2 ? 'Pairs' :
+        groupSize === 3 ? 'Trebles' :
+        groupSize === 4 ? 'Quads' :
+        `Groups of ${groupSize}`;
+
+    $('iPools').textContent =
+        poolCount + ' Pool' +
+        (poolCount > 1 ? 's' : '') +
+        (
+            $('poolMethod').value === 'halves' &&
+            poolCount === 2
+                ? ' — Top/Bottom'
+                : ''
+        );
+
+    $('iPlayers').textContent = players.length;
+
+    $('iStatus').textContent = 'Ready';
+
+    renderMachines();
+
+    renderPanels();
+
+    setButtons();
+
+}
+
+
+// ==========================================================
+// SECTION 7.7: DRAW MACHINE GENERATION
+// ==========================================================
+
+function renderMachines() {
+
+    const holder = $('machines');
+
+    holder.innerHTML = '';
+
+    const pi = nextAvailable();
+
+    if (pi < 0) return;
+
+    const pool = pools[pi];
+
+    const m = document.createElement('div');
+
+    m.className = 'machine singleMachine';
+
+
+    // Create the outer machine cage.
+
+    const cage = document.createElement('div');
+
+    cage.className = 'cage';
+
+    cage.id = 'activeCage';
+
+
+    // Create the metal rings.
+
+    const rings = document.createElement('div');
+
+    rings.className = 'rings';
+
+    cage.appendChild(rings);
+
+
+    // Generate the balls using player initials.
+
+    pool.slice(0, 22).forEach((name, i) => {
+
+        const b = document.createElement('div');
+
+        b.className = 'ball';
+
+        b.textContent = name.slice(0, 2).toUpperCase();
+
+        const a =
+            i / Math.max(1, Math.min(pool.length, 22))
+            * Math.PI * 2;
+
+        const r = 70 + (i % 3) * 18;
+
+        b.style.left =
+            (112 + Math.cos(a) * r) + 'px';
+
+        b.style.top =
+            (112 + Math.sin(a) * r) + 'px';
+
+        cage.appendChild(b);
+
+    });
+
+    m.appendChild(cage);
+
+
+    // Add the machine's mechanical components.
+
+    m.insertAdjacentHTML(
+
+        'beforeend',
+
+        '<div class="hub"></div>' +
+        '<div class="axle"></div>' +
+        '<div class="stand"></div>' +
+        '<div class="base"></div>' +
+        '<div class="chute"></div>'
+
+    );
+
+
+    // Displays the current tournament pool.
+
+    const tag = document.createElement('div');
+
+    tag.className = 'machineTag';
+
+    tag.textContent = poolCount === 1
+        ? 'RANDOM POOL'
+        : 'POOL ' + String.fromCharCode(65 + pi);
+
+    m.appendChild(tag);
+
+    holder.appendChild(m);
+
+}
+
+
+// ==========================================================
+// SECTION 7.8: DRAW CONTROL FUNCTIONS
+// ==========================================================
+
+// Enables or disables buttons depending on draw progress.
+
+function setButtons() {
+
+    const hasPlayers = pools.some(p => p.length);
+
+    const groupFull = current.length >= groupSize;
+
+    $('mixBtn').disabled =
+        running || !hasPlayers || groupFull;
+
+    $('drawBtn').disabled =
+        !mixed || running || !hasPlayers || groupFull;
+
+    $('confirmBtn').disabled =
+        current.length !== groupSize || running;
+
+    $('autoBtn').disabled =
+        running || (!hasPlayers && !groupFull);
+
+    $('pauseBtn').disabled = !running;
+
+}
+
+
+// Identifies the next available player pool.
+
+function nextAvailable() {
+
+    if (poolCount === 1) {
+
+        return pools[0]?.length ? 0 : -1;
+
+    }
+
+    for (let k = 0; k < poolCount; k++) {
+
+        const i = (nextPool + k) % poolCount;
+
+        if (pools[i]?.length) return i;
+
+    }
+
+    return -1;
+}
+
+
+// Activates the mixing animation.
+
+async function mixStep() {
+
+    document.querySelectorAll('.cage').forEach(c =>
+        c.classList.add('spin')
+    );
+
+    $('iStatus').textContent = 'Mixing';
+
+    await wait(speed);
+
+    document.querySelectorAll('.cage').forEach(c =>
+        c.classList.remove('spin')
+    );
+
+    mixed = true;
+
+    $('iStatus').textContent = 'Ready to draw';
+
+    setButtons();
+
+}
+
+
+// Removes the next ball from its pool.
+
+async function drawStep() {
+
+    if (!mixed || current.length >= groupSize) return;
+
+    const pi = nextAvailable();
+
+    if (pi < 0) return;
+
+    const name = pools[pi].pop();
+
+    const lane = $('rollLane');
+
+    const rb = $('rollBall');
+
+    rb.textContent = name.slice(0, 2).toUpperCase();
+
+    lane.classList.remove('active');
+
+    void lane.offsetWidth;
+
+    lane.classList.add('active');
+
+    $('iStatus').textContent = 'Ball rolling out';
+
+    await wait(1350);
+
+    lane.classList.remove('active');
+
+    current.push({ name, pool: pi });
+
+    nextPool = (pi + 1) % poolCount;
+
+    mixed = false;
+
+    renderMachines();
+
+    showReveal(name, pi);
+
+    renderPanels();
+
+    setButtons();
+
+}
+
+
+// Displays the selected player.
+
+function showReveal(name, pi) {
+
+    $('revealBall').textContent =
+        name.slice(0, 2).toUpperCase();
+
+    $('revealName').textContent = name;
+
+    $('revealPool').textContent =
+        poolCount === 1
+            ? 'Random draw'
+            : 'From Pool ' + String.fromCharCode(65 + pi);
+
+    $('revealCard').classList.remove('show');
+
+    void $('revealCard').offsetWidth;
+
+    $('revealCard').classList.add('show');
+
+}
+
+
+// Saves a completed group.
+
+function confirmGroup() {
+
+    if (current.length !== groupSize) return;
+
+    completed.push(current.map(x => x.name));
+
+    current = [];
+
+    $('revealCard').classList.remove('show');
+
+    $('iStatus').textContent =
+        pools.every(p => !p.length)
+            ? 'Complete'
+            : 'In Progress';
+
+    renderPanels();
+
+    setButtons();
+
+    if (pools.every(p => !p.length)) {
+
+        confetti();
+
+    }
+
+}
+
+
+// Automatically runs the tournament draw.
+
+async function autoDraw() {
+
+    if (running) return;
+
+    running = true;
+
+    paused = false;
+
+    setButtons();
+
+    if (current.length === groupSize) {
+
+        confirmGroup();
+
+    }
+
+    while (running && pools.some(p => p.length)) {
+
+        while (paused && running) {
+
+            await wait(250);
+
+        }
+
+        await mixStep();
+
+        while (paused && running) {
+
+            await wait(250);
+
+        }
+
+        await drawStep();
+
+        await wait(Math.max(550, speed * .38));
+
+        if (current.length === groupSize) {
+
+            await wait(Math.max(800, speed * .55));
+
+            confirmGroup();
+
+            await wait(Math.max(650, speed * .42));
+
+        }
+
+    }
+
+    running = false;
+
+    setButtons();
+
+}
+
+
+// Pauses or resumes the automatic draw.
+
+function pauseAuto() {
+
+    paused = !paused;
+
+    $('pauseBtn').textContent =
+        paused ? '▶ Resume' : 'Ⅱ Pause';
+
+}
+
+
+// Manual draw functions.
+
+async function manualMix() {
+
+    await mixStep();
+
+}
+
+async function manualDraw() {
+
+    await drawStep();
+
+}
+
+
+// ==========================================================
+// SECTION 7.9: LIVE RESULTS AND DRAW PROGRESS
+// ==========================================================
+
+function renderPanels() {
+
+    const total = players.length / groupSize;
+
+    const done = completed.length;
+
+    const remaining = total - done;
+
+
+    // Generates the completed groups.
+
+    const pairHTML = completed.map((g, i) =>
+
+        `<div class="pair">
+
+            <span>${i + 1}</span>
+
+            <span>${escapeAttr(g[0] || '')}</span>
+
+            <span>+</span>
+
+            <span>${escapeAttr(g.slice(1).join(' / '))}</span>
+
+            <span class="check">✓</span>
+
+        </div>`
+
+    ).join('');
+
+    $('pairs').innerHTML = pairHTML;
+
+
+    // Displays the completed groups alongside the machine.
+
+    const liveHTML = completed.map((g, i) =>
+
+        `<div class="liveGroupCard">
+
+            <strong>Group ${i + 1}</strong>
+
+            ${g.map(name =>
+                `<span>${escapeAttr(name)}</span>`
+            ).join('')}
+
+        </div>`
+
+    ).join('');
+
+    $('liveGroups').innerHTML = liveHTML;
+
+
+    // Displays the current group.
+
+    $('currentBox').innerHTML = current.length
+
+        ? current.map((x, i) =>
+            `${i ? '<br>+ ' : ''}<b>${escapeAttr(x.name)}</b>`
+        ).join('')
+
+        : 'Waiting for next ball';
+
+
+    // Identifies the next player pool.
+
+    $('nextPoolText').textContent =
+
+        pools.every(p => !p.length)
+            ? 'Complete'
+
+            : poolCount === 1
+                ? 'Random Pool'
+
+                : 'Pool ' +
+                String.fromCharCode(65 + nextAvailable());
+
+
+    // Updates the tournament progress bar.
+
+    $('progressText').textContent =
+        `${done} of ${total} groups drawn`;
+
+    $('progressFill').style.width =
+        (done / total * 100) + '%';
+
+    $('remainingText').textContent =
+        remaining +
+        ' group' +
+        (remaining === 1 ? '' : 's') +
+        ' to go';
+
+}
+
+
+// ==========================================================
+// SECTION 7.10: RESET AND RETURN TO SETTINGS
+// ==========================================================
+
+function sameAgain() {
+
+    pools = Array.from(
+        { length: poolCount },
+        () => []
+    );
+
+    const method = $('poolMethod').value;
+
+    players.forEach((x, i) => {
+
+        pools[
+            poolIndexForPlayer(
+                i,
+                players.length,
+                poolCount,
+                method
+            )
+        ].push(x);
+
+    });
+
+    pools = pools.map(shuffle);
+
+    current = [];
+
+    completed = [];
+
+    nextPool = 0;
+
+    mixed = false;
+
+    running = false;
+
+    paused = false;
+
+    $('revealCard').classList.remove('show');
+
+    renderMachines();
+
+    renderPanels();
+
+    setButtons();
+
+}
+
+
+// Returns the user to tournament setup.
+
+function backSetup() {
+
+    running = false;
+
+    $('app').classList.add('hidden');
+
+    $('setup').classList.remove('hidden');
+
+}
+
+
+// ==========================================================
+// SECTION 7.11: PRESENTATION MODE
+// ==========================================================
+
+// Automatically scales the application to fit the screen.
+
+function fitPresentation() {
+
+    if (!document.body.classList.contains('presentationFit')) {
+
+        return;
+
+    }
+
+    const shell = document.querySelector('.shell');
+
+    shell.style.transform = 'none';
+
+    const naturalW = 1500;
+
+    const naturalH = shell.scrollHeight;
+
+    const scale = Math.min(
+
+        window.innerWidth / naturalW,
+
+        window.innerHeight / naturalH
+
+    );
+
+    shell.style.transform = `scale(${scale})`;
+
+    shell.style.left =
+        ((window.innerWidth - naturalW * scale) / 2) + 'px';
+
+}
+
+
+// Enters or exits fullscreen presentation mode.
+
+async function toggleFull() {
+
+    const entering =
+        !document.body.classList.contains('presentationFit');
+
+    if (entering) {
+
+        document.body.classList.add('presentationFit');
+
+        try {
+
+            await document.documentElement.requestFullscreen?.();
+
+        } catch (e) {}
+
+        setTimeout(fitPresentation, 120);
+
+    } else {
+
+        document.body.classList.remove('presentationFit');
+
+        const shell = document.querySelector('.shell');
+
+        shell.style.transform = '';
+
+        shell.style.left = '';
+
+        try {
+
+            if (document.fullscreenElement) {
+
+                await document.exitFullscreen?.();
+
+            }
+
+        } catch (e) {}
+
+    }
+
+}
+
+
+// Adjusts the application when the window size changes.
+
+window.addEventListener('resize', fitPresentation);
+
+
+// Resets presentation mode when fullscreen is exited.
+
+document.addEventListener('fullscreenchange', () => {
+
+    if (
+        !document.fullscreenElement &&
+        document.body.classList.contains('presentationFit')
+    ) {
+
+        document.body.classList.remove('presentationFit');
+
+        const shell = document.querySelector('.shell');
+
+        shell.style.transform = '';
+
+        shell.style.left = '';
+
+    }
+
+});
+
+
+// ==========================================================
+// SECTION 7.12: SAVE AND EXPORT RESULTS
+// ==========================================================
+
+// Saves the completed draw within the browser.
+
+function saveDraw() {
+
+    localStorage.setItem(
+
+        'lastCompletedDraw',
+
+        JSON.stringify({
+
+            event: $('event').value,
+
+            completed,
+
+            date: new Date().toISOString()
+
+        })
+
+    );
+
+    alert('Draw saved in this browser.');
+
+}
+
+
+// Formats the results for copying into Microsoft Excel.
+
+function resultsTSV() {
+
+    const maxPlayers = Math.max(
+
+        groupSize,
+
+        ...completed.map(g => g.length)
+
+    );
+
+    const header = [
+
+        'Group',
+
+        ...Array.from(
+            { length: maxPlayers },
+            (_, i) => `Player ${i + 1}`
+        )
+
+    ];
+
+    const rows = completed.map((g, i) => [
+
+        `Group ${i + 1}`,
+
+        ...g
+
+    ]);
+
+    return [header, ...rows]
+
+        .map(row => row.join('\t'))
+
+        .join('\n');
+
+}
+
+
+// Copies the completed results to the clipboard.
+
+async function copyResults() {
+
+    if (!completed.length) {
+
+        alert('Complete at least one group first.');
+
+        return;
+
+    }
+
+    const text = resultsTSV();
+
+    try {
+
+        if (navigator.clipboard && window.isSecureContext) {
+
+            await navigator.clipboard.writeText(text);
+
+        } else {
+
+            const ta = document.createElement('textarea');
+
+            ta.value = text;
+
+            ta.style.position = 'fixed';
+
+            ta.style.opacity = '0';
+
+            document.body.appendChild(ta);
+
+            ta.focus();
+
+            ta.select();
+
+            const ok = document.execCommand('copy');
+
+            ta.remove();
+
+            if (!ok) throw new Error('Copy failed');
+
+        }
+
+        alert('Results copied as a table. Paste into cell A1 in Excel.');
+
+    } catch (e) {
+
+        const ta = document.createElement('textarea');
+
+        ta.value = text;
+
+        document.body.appendChild(ta);
+
+        ta.select();
+
+        document.execCommand('copy');
+
+        ta.remove();
+
+        alert('Results copied as a table. Paste into cell A1 in Excel.');
+
+    }
+
+}
+
+
+// Generates a printable results table.
+
+function printableHTML() {
+
+    const maxPlayers = Math.max(
+
+        groupSize,
+
+        ...completed.map(g => g.length)
+
+    );
+
+    const headers = [
+
+        'Group',
+
+        ...Array.from(
+            { length: maxPlayers },
+            (_, i) => `Player ${i + 1}`
+        )
+
+    ];
+
+    const rows = completed.map((g, i) => [
+
+        `Group ${i + 1}`,
+
+        ...g
+
+    ]);
+
+    const title =
+        ($('event').value || 'Tournament Draw') + ' Results';
+
+    return `<!DOCTYPE html>
+
+    <html>
+
+    <head>
+
+        <meta charset="UTF-8">
+
+        <meta name="viewport"
+              content="width=device-width,initial-scale=1">
+
+        <title>${escapeAttr(title)}</title>
+
+        <style>
+
+            body {
+                font-family: Arial, sans-serif;
+                margin: 24px;
+                color: #111;
+            }
+
+            h1 {
+                text-align: center;
+            }
+
+            table {
+                border-collapse: collapse;
+                width: 100%;
+                font-size: 16px;
+            }
+
+            th, td {
+                border: 1px solid #555;
+                padding: 9px;
+                text-align: left;
+            }
+
+            th {
+                background: #eee;
+            }
+
+            @media print {
+
+                body {
+                    margin: 10mm;
+                }
+
+            }
+
+        </style>
+
+    </head>
+
+    <body>
+
+        <h1>${escapeAttr(title)}</h1>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    ${headers.map(h =>
+                        `<th>${h}</th>`
+                    ).join('')}
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                ${rows.map(r =>
+
+                    `<tr>
+
+                        ${r.map(c =>
+                            `<td>${escapeAttr(c || '')}</td>`
+                        ).join('')}
+
+                    </tr>`
+
+                ).join('')}
+
+            </tbody>
+
+        </table>
+
+    </body>
+
+    </html>`;
+
+}
+
+
+// Opens the printable results.
+
+function openPrintWindow() {
+
+    if (!completed.length) {
+
+        alert('Complete at least one group first.');
+
+        return;
+
+    }
+
+    const w = window.open('', '_blank');
+
+    if (!w) {
+
+        alert('Please allow pop-ups for this file, then try again.');
+
+        return;
+
+    }
+
+    w.document.open();
+
+    w.document.write(printableHTML());
+
+    w.document.close();
+
+    setTimeout(() => {
+
+        w.focus();
+
+        w.print();
+
+    }, 350);
+
+}
+
+
+// Print tournament results.
+
+function printDraw() {
+
+    openPrintWindow();
+
+}
+
+
+// Save tournament results as a PDF using browser printing.
+
+function saveAsPDF() {
+
+    if (!completed.length) {
+
+        alert('Complete at least one group first.');
+
+        return;
+
+    }
+
+    openPrintWindow();
+
+    setTimeout(() =>
+
+        alert('Choose Save as PDF as the printer or destination.'),
+
+        600
+
+    );
+
+}
+
+
+// ==========================================================
+// SECTION 7.13: CELEBRATION ANIMATION
+// ==========================================================
+
+// Displays confetti when the tournament draw is complete.
+
+function confetti() {
+
+    for (let i = 0; i < 90; i++) {
+
+        const c = document.createElement('i');
+
+        c.style.cssText = `
+            position:fixed;
+            z-index:9999;
+            left:${Math.random() * 100}vw;
+            top:-15px;
+            width:8px;
+            height:14px;
+            background:hsl(${Math.random() * 360},90%,60%);
+            transition:
+                top ${2 + Math.random() * 2}s linear,
+                transform ${2 + Math.random() * 2}s linear
+        `;
+
+        document.body.appendChild(c);
+
+        requestAnimationFrame(() => {
+
+            c.style.top = '110vh';
+
+            c.style.transform =
+                `rotate(${720 + Math.random() * 720}deg)`;
+
+        });
+
+        setTimeout(() => c.remove(), 4500);
+
+    }
+
+}
+
+
+// ==========================================================
+// SECTION 7.14: APPLICATION INITIALISATION
+// ==========================================================
+
+// Displays application errors.
+
+window.addEventListener('error', event => {
+
+    const box = document.getElementById('error');
+
+    if (box) {
+
+        box.textContent = 'Page error: ' + event.message;
+
+    }
+
+});
+
+
+// Generates the initial player input fields.
+
+makeNames();
+
+</script>
+
+</body>
+
+</html>
+
+<!-- ==========================================================
+     END OF TOURNAMENT MANAGER APPLICATION
+========================================================== -->

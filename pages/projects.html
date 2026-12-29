@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,16 +9,19 @@
 
      PAGE CONTENTS
      ----------------------------------------------------------
-     SECTION 1  - Document Settings
-     SECTION 2  - Website Header
-     SECTION 3  - Main Navigation
-     SECTION 4  - Main Page Content
-     SECTION 5  - Portfolio Introduction
-     SECTION 6  - Project Categories
-     SECTION 7  - Featured Projects
-     SECTION 8  - Future Project Development
-     SECTION 9  - Website Footer
-     SECTION 10 - JavaScript Libraries
+     SECTION 1   - Document Settings
+     SECTION 2   - Website Header
+     SECTION 3   - Main Navigation
+     SECTION 4   - Main Page Content
+     SECTION 5   - Portfolio Introduction
+     SECTION 6   - Project Categories
+     SECTION 7   - Featured Projects
+       SECTION 7.1 - Project Showcase Introduction
+       SECTION 7.2 - Project 001: Skegness Masters Data Pipeline
+       SECTION 7.3 - Project 002: Tournament Manager
+     SECTION 8   - Future Project Development
+     SECTION 9   - Website Footer
+     SECTION 10  - JavaScript Libraries
      ========================================================== -->
 
 
@@ -30,37 +32,46 @@
 <head>
 
     <!-- Define the website character encoding. -->
-
     <meta charset="UTF-8">
 
-
     <!-- Enable responsive layouts on mobile devices. -->
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-
     <!-- Describe the page for search engines. -->
-
     <meta name="description"
           content="Tony Aplin's personal project portfolio,
           exploring data engineering, analytics,
           automation and application development.">
 
-
     <!-- Browser tab title. -->
-
     <title>Projects | Tony Aplin</title>
 
-
     <!-- Connect to the main website stylesheet. -->
-
     <link rel="stylesheet" href="../style.css">
 
-
     <!-- Import the professional Lucide icon library. -->
-
     <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!--
+        Additional styling for clickable project titles.
+
+        The inherit property uses the existing heading colour.
+        This CSS only applies to project title links.
+    -->
+
+    <style>
+
+        .project-title-link {
+            color: inherit;
+            text-underline-offset: 4px;
+        }
+
+        .project-title-link:hover {
+            color: var(--hover-colour, #ff7883);
+        }
+
+    </style>
 
 </head>
 
@@ -73,13 +84,11 @@
 
     <header class="site-header">
 
-
         <!-- ==================================================
              SECTION 2.1: HEADER CONTENT
              ================================================== -->
 
         <div class="header-content">
-
 
             <!-- Website title and page subtitle. -->
 
@@ -94,17 +103,17 @@
 
             <!-- Personal profile image. -->
 
-            <img
-                src="../images/profile/header-main.png"
-                alt="Tony Aplin"
-                class="profile-image"
-            >
+            <img src="../images/profile/header-main.png"
+                 alt="Tony Aplin"
+                 class="profile-image">
 
         </div>
 
 
         <!-- ==================================================
              SECTION 3: MAIN NAVIGATION
+
+             Provides links to the other website pages.
              ================================================== -->
 
         <nav class="main-navigation"
@@ -181,10 +190,10 @@
 
     <!-- ======================================================
          SECTION 4: MAIN PAGE CONTENT
-         ====================================================== -->
 
-    <!-- The projects-page class allows us to style this page
-         without affecting the other website pages. -->
+         The projects-page class allows us to style this page
+         without affecting other pages on the website.
+         ====================================================== -->
 
     <main class="projects-page">
 
@@ -199,9 +208,7 @@
             <!-- SECTION 5.1: INTRODUCTION HEADING -->
 
             <p class="project-section-label">
-
                 01 / Project Portfolio
-
             </p>
 
             <h2>My Projects</h2>
@@ -212,30 +219,24 @@
             <!-- SECTION 5.2: PORTFOLIO DESCRIPTION -->
 
             <p>
-
                 Welcome to my personal project portfolio,
                 a collection of projects that demonstrate
                 my passion for data, technology, innovation
                 and continuous development.
-
             </p>
 
             <p>
-
                 My aim is to explore new technologies,
                 develop practical solutions and apply my
                 knowledge of data engineering, analytics,
                 automation and application development
                 to real-world challenges.
-
             </p>
 
             <p>
-
                 This portfolio will continue to evolve as
                 I develop new projects, expand my technical
                 knowledge and explore emerging technologies.
-
             </p>
 
         </section>
@@ -251,30 +252,26 @@
             <!-- SECTION 6.1: CATEGORY HEADING -->
 
             <p class="project-section-label">
-
                 02 / Areas of Development
-
             </p>
 
             <h2>Project Categories</h2>
 
             <p>
-
                 The following categories represent the
                 areas of technology and development
                 that I am interested in exploring.
-
             </p>
 
 
             <!-- ==============================================
                  SECTION 6.2: CATEGORY CARDS
-                 ============================================== -->
 
-            <!-- CSS Grid controls the layout of these cards.
+                 CSS Grid controls the layout of these cards.
 
                  These are currently informational cards.
-                 Filtering can be introduced in a future lesson. -->
+                 Filtering can be introduced in the future.
+                 ============================================== -->
 
             <div class="project-category-grid">
 
@@ -393,6 +390,13 @@
 
         <!-- ==================================================
              SECTION 7: FEATURED PROJECTS
+
+             Contains all projects displayed on this page.
+
+             PROJECT REGISTER
+             ----------------------------------------------
+             PROJECT 001 - Skegness Masters Data Pipeline
+             PROJECT 002 - Tournament Manager
              ================================================== -->
 
         <section class="projects-section">
@@ -401,35 +405,49 @@
             <!-- SECTION 7.1: FEATURED PROJECTS HEADING -->
 
             <p class="project-section-label">
-
                 03 / Project Showcase
-
             </p>
 
             <h2>Featured Projects</h2>
 
             <p>
-
                 Practical projects demonstrating the
                 application of technical knowledge,
                 problem-solving and continuous learning.
-
             </p>
 
 
             <!-- ==============================================
-                 SECTION 7.2: PROJECT CONTAINER
-                 ============================================== -->
+                 FEATURED PROJECTS CONTAINER
 
-            <!-- Additional projects can be added inside
-                 this container in the future. -->
+                 All individual projects are placed inside
+                 this container.
+
+                 Each project uses the featured-project class
+                 to maintain a consistent appearance.
+                 ============================================== -->
 
             <div class="featured-projects">
 
 
                 <!-- ==========================================
-                     PROJECT 001:
+                     SECTION 7.2: PROJECT 001
+
                      SKEGNESS MASTERS DATA PIPELINE
+
+                     Category: Data Engineering
+
+                     CONTENTS
+                     ---------------------------------------
+                     7.2.1 - Project Header
+                     7.2.2 - Project Description
+                     7.2.3 - Project Objective
+                     7.2.4 - Data Pipeline Architecture
+                     7.2.5 - Technologies Used
+                     7.2.6 - Technical Implementation
+                     7.2.7 - Project Outcome
+                     7.2.8 - Future Improvements
+                     7.2.9 - Project Demonstration
                      ========================================== -->
 
                 <article class="featured-project"
@@ -437,26 +455,21 @@
 
 
                     <!-- ======================================
-                         SECTION 7.3: PROJECT HEADER
+                         SECTION 7.2.1: PROJECT HEADER
                          ====================================== -->
 
                     <div class="featured-project-header">
-
 
                         <!-- Project identification. -->
 
                         <div>
 
                             <p class="project-number">
-
                                 Project 001 | Data Engineering
-
                             </p>
 
                             <h3>
-
                                 Skegness Masters Data Pipeline
-
                             </h3>
 
                         </div>
@@ -477,7 +490,7 @@
 
 
                     <!-- ======================================
-                         SECTION 7.4: PROJECT DESCRIPTION
+                         SECTION 7.2.2: PROJECT DESCRIPTION
                          ====================================== -->
 
                     <p class="project-description">
@@ -492,7 +505,7 @@
 
 
                     <!-- ======================================
-                         SECTION 7.5: PROJECT OBJECTIVE
+                         SECTION 7.2.3: PROJECT OBJECTIVE
                          ====================================== -->
 
                     <div class="project-information">
@@ -500,20 +513,18 @@
                         <h4>Project Objective</h4>
 
                         <p>
-
                             Develop a reusable data extraction
                             and presentation process that
                             removes the requirement to manually
                             enter tournament results into
                             the website HTML.
-
                         </p>
 
                     </div>
 
 
                     <!-- ======================================
-                         SECTION 7.6: DATA ARCHITECTURE
+                         SECTION 7.2.4: DATA ARCHITECTURE
                          ====================================== -->
 
                     <div class="project-information">
@@ -521,18 +532,14 @@
                         <h4>Data Pipeline Architecture</h4>
 
                         <p>
-
                             The following architecture
                             demonstrates how data moves from
                             the source database to the
                             tournament leaderboard.
-
                         </p>
 
 
-                        <!-- ==================================
-                             DATA PIPELINE FLOW
-                             ================================== -->
+                        <!-- DATA PIPELINE FLOW DIAGRAM -->
 
                         <div class="project-pipeline">
 
@@ -657,33 +664,26 @@
 
 
                     <!-- ======================================
-                         SECTION 7.7: TECHNOLOGIES USED
+                         SECTION 7.2.5: TECHNOLOGIES USED
                          ====================================== -->
 
                     <div class="project-information">
 
                         <h4>Technologies Used</h4>
 
+                        <!-- Technology tags. -->
+
                         <div class="project-technology-tags">
 
                             <span>PostgreSQL</span>
-
                             <span>SQL</span>
-
                             <span>Python</span>
-
                             <span>Pandas</span>
-
                             <span>psycopg2</span>
-
                             <span>Jupyter Notebook</span>
-
                             <span>JSON</span>
-
                             <span>JavaScript</span>
-
                             <span>HTML</span>
-
                             <span>CSS</span>
 
                         </div>
@@ -692,19 +692,17 @@
 
 
                     <!-- ======================================
-                         SECTION 7.8: TECHNICAL IMPLEMENTATION
-                         ====================================== -->
+                         SECTION 7.2.6: TECHNICAL IMPLEMENTATION
 
-                    <!-- The details element creates an
+                         The details element creates an
                          expandable section without requiring
-                         additional JavaScript. -->
+                         additional JavaScript.
+                         ====================================== -->
 
                     <details class="project-details">
 
                         <summary>
-
                             Technical Implementation
-
                         </summary>
 
                         <ul>
@@ -752,7 +750,7 @@
 
 
                     <!-- ======================================
-                         SECTION 7.9: PROJECT OUTCOME
+                         SECTION 7.2.7: PROJECT OUTCOME
                          ====================================== -->
 
                     <div class="project-outcome">
@@ -767,37 +765,31 @@
                         </h4>
 
                         <p>
-
                             A working data-driven tournament
                             leaderboard displaying player
                             positions, individual daily
                             scores and total Stableford points.
-
                         </p>
 
                         <p>
-
                             The leaderboard is generated
                             dynamically from a JSON file,
                             allowing tournament results to
                             be updated without manually
                             editing the HTML table.
-
                         </p>
 
                     </div>
 
 
                     <!-- ======================================
-                         SECTION 7.10: FUTURE IMPROVEMENTS
+                         SECTION 7.2.8: FUTURE IMPROVEMENTS
                          ====================================== -->
 
                     <details class="project-details">
 
                         <summary>
-
                             Future Improvements
-
                         </summary>
 
                         <ul>
@@ -833,11 +825,11 @@
 
 
                     <!-- ======================================
-                         SECTION 7.11: PROJECT DEMONSTRATION
-                         ====================================== -->
+                         SECTION 7.2.9: PROJECT DEMONSTRATION
 
-                    <!-- Links directly to the working
-                         Skegness Masters website page. -->
+                         Links directly to the working
+                         Skegness Masters leaderboard.
+                         ====================================== -->
 
                     <div class="project-actions">
 
@@ -857,10 +849,525 @@
 
 
                 <!-- ==========================================
-                     SECTION 8: FUTURE PROJECT DEVELOPMENT
-                     ==========================================
+                     SECTION 7.3: PROJECT 002
 
-                     Additional projects should be added here.
+                     TOURNAMENT MANAGER
+
+                     Category: Application Development
+
+                     CONTENTS
+                     ---------------------------------------
+                     7.3.1 - Project Header
+                     7.3.2 - Project Description
+                     7.3.3 - Project Objective
+                     7.3.4 - Application Workflow
+                     7.3.5 - Technologies Used
+                     7.3.6 - Application Features
+                     7.3.7 - Technical Implementation
+                     7.3.8 - Project Outcome
+                     7.3.9 - Launch Application
+                     ========================================== -->
+
+                <article class="featured-project"
+                         id="tournament-manager">
+
+
+                    <!-- ======================================
+                         SECTION 7.3.1: PROJECT HEADER
+
+                         Displays the project number,
+                         category, title and status.
+                         ====================================== -->
+
+                    <div class="featured-project-header">
+
+                        <div>
+
+                            <p class="project-number">
+                                Project 002 | Application Development
+                            </p>
+
+                            <!--
+                                The project title is clickable.
+
+                                Clicking Tournament Manager opens
+                                the application in the same tab.
+                            -->
+
+                            <h3>
+
+                                <a href="tournament-manager.html"
+                                   class="project-title-link">
+
+                                    Tournament Manager
+
+                                </a>
+
+                            </h3>
+
+                        </div>
+
+
+                        <!-- Current project status. -->
+
+                        <span class="project-status">
+
+                            <span class="project-status-dot"
+                                  aria-hidden="true"></span>
+
+                            Interactive
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- ======================================
+                         SECTION 7.3.2: PROJECT DESCRIPTION
+                         ====================================== -->
+
+                    <p class="project-description">
+
+                        An interactive web-based tournament
+                        draw management application designed
+                        to organise competitions, manage
+                        player pools and generate random
+                        tournament groups.
+
+                        The application combines data handling,
+                        JavaScript programming and animated
+                        visualisation to create an engaging
+                        and professional tournament draw
+                        experience.
+
+                    </p>
+
+
+                    <!-- ======================================
+                         SECTION 7.3.3: PROJECT OBJECTIVE
+                         ====================================== -->
+
+                    <div class="project-information">
+
+                        <h4>Project Objective</h4>
+
+                        <p>
+                            Develop a reusable and interactive
+                            application that simplifies the
+                            process of organising tournament
+                            draws, removing the need to
+                            manually select players or
+                            create competition groups.
+                        </p>
+
+                        <p>
+                            This project provides an opportunity
+                            to expand my knowledge of software
+                            development, JavaScript, user
+                            interface design, data manipulation
+                            and browser-based applications.
+                        </p>
+
+                    </div>
+
+
+                    <!-- ======================================
+                         SECTION 7.3.4: APPLICATION WORKFLOW
+
+                         Reuses the existing pipeline styling
+                         from the Skegness Masters project.
+                         ====================================== -->
+
+                    <div class="project-information">
+
+                        <h4>Application Workflow</h4>
+
+                        <p>
+                            The following workflow demonstrates
+                            how player information moves through
+                            the application, from the initial
+                            tournament setup to the completed
+                            tournament draw.
+                        </p>
+
+
+                        <!-- APPLICATION FLOW DIAGRAM -->
+
+                        <div class="project-pipeline">
+
+
+                            <!-- STAGE 1: PLAYER INPUT -->
+
+                            <div class="pipeline-stage">
+
+                                <i data-lucide="users"
+                                   class="project-icon"
+                                   aria-hidden="true"></i>
+
+                                <h5>Player Input</h5>
+
+                                <p>Manual or Excel Entry</p>
+
+                            </div>
+
+
+                            <!-- WORKFLOW CONNECTION -->
+
+                            <div class="pipeline-arrow"
+                                 aria-hidden="true">
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </div>
+
+
+                            <!-- STAGE 2: TOURNAMENT SETUP -->
+
+                            <div class="pipeline-stage">
+
+                                <i data-lucide="settings"
+                                   class="project-icon"
+                                   aria-hidden="true"></i>
+
+                                <h5>Configuration</h5>
+
+                                <p>Groups &amp; Pools</p>
+
+                            </div>
+
+
+                            <!-- WORKFLOW CONNECTION -->
+
+                            <div class="pipeline-arrow"
+                                 aria-hidden="true">
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </div>
+
+
+                            <!-- STAGE 3: RANDOMISATION -->
+
+                            <div class="pipeline-stage">
+
+                                <i data-lucide="shuffle"
+                                   class="project-icon"
+                                   aria-hidden="true"></i>
+
+                                <h5>JavaScript</h5>
+
+                                <p>Randomised Draw</p>
+
+                            </div>
+
+
+                            <!-- WORKFLOW CONNECTION -->
+
+                            <div class="pipeline-arrow"
+                                 aria-hidden="true">
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </div>
+
+
+                            <!-- STAGE 4: DRAW PRESENTATION -->
+
+                            <div class="pipeline-stage">
+
+                                <i data-lucide="trophy"
+                                   class="project-icon"
+                                   aria-hidden="true"></i>
+
+                                <h5>Live Draw</h5>
+
+                                <p>Animated Results</p>
+
+                            </div>
+
+
+                            <!-- WORKFLOW CONNECTION -->
+
+                            <div class="pipeline-arrow"
+                                 aria-hidden="true">
+
+                                <i data-lucide="download"
+                                   style="display: none;"
+                                   aria-hidden="true"></i>
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </div>
+
+
+                            <!-- STAGE 5: EXPORT RESULTS -->
+
+                            <div class="pipeline-stage">
+
+                                <i data-lucide="file-spreadsheet"
+                                   class="project-icon"
+                                   aria-hidden="true"></i>
+
+                                <h5>Results</h5>
+
+                                <p>Save &amp; Export</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ======================================
+                         SECTION 7.3.5: TECHNOLOGIES USED
+
+                         Technology tags provide a quick
+                         overview of the skills used.
+                         ====================================== -->
+
+                    <div class="project-information">
+
+                        <h4>Technologies Used</h4>
+
+                        <div class="project-technology-tags">
+
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                            <span>CSS Animations</span>
+                            <span>LocalStorage</span>
+                            <span>Responsive Design</span>
+                            <span>Excel Integration</span>
+                            <span>GitHub Pages</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ======================================
+                         SECTION 7.3.6: APPLICATION FEATURES
+
+                         Expandable list of the functionality
+                         available within the application.
+                         ====================================== -->
+
+                    <details class="project-details">
+
+                        <summary>
+                            Application Features
+                        </summary>
+
+                        <ul>
+
+                            <li>
+                                Create and customise
+                                tournament competitions.
+                            </li>
+
+                            <li>
+                                Manually enter player names
+                                or import player information
+                                copied from Microsoft Excel.
+                            </li>
+
+                            <li>
+                                Configure the number of players,
+                                group sizes and player pools.
+                            </li>
+
+                            <li>
+                                Generate random tournament
+                                groups using JavaScript.
+                            </li>
+
+                            <li>
+                                Run manual or automated
+                                tournament draws.
+                            </li>
+
+                            <li>
+                                Present draws using an animated
+                                tournament ball machine.
+                            </li>
+
+                            <li>
+                                Display completed groups and
+                                live competition progress.
+                            </li>
+
+                            <li>
+                                Use presentation mode for
+                                displaying draws on larger screens.
+                            </li>
+
+                            <li>
+                                Save player information
+                                within the browser.
+                            </li>
+
+                            <li>
+                                Print results, save as PDF
+                                or copy results into Excel.
+                            </li>
+
+                        </ul>
+
+                    </details>
+
+
+                    <!-- ======================================
+                         SECTION 7.3.7: TECHNICAL IMPLEMENTATION
+
+                         Explains the functionality behind
+                         the Tournament Manager application.
+                         ====================================== -->
+
+                    <details class="project-details">
+
+                        <summary>
+                            Technical Implementation
+                        </summary>
+
+                        <ul>
+
+                            <li>
+                                Build the application interface
+                                using HTML elements and forms.
+                            </li>
+
+                            <li>
+                                Design responsive layouts using
+                                CSS Grid and Flexbox.
+                            </li>
+
+                            <li>
+                                Apply data validation to ensure
+                                tournament groups can be
+                                divided correctly.
+                            </li>
+
+                            <li>
+                                Use JavaScript arrays to store
+                                player names and tournament pools.
+                            </li>
+
+                            <li>
+                                Implement a randomisation
+                                algorithm to determine
+                                tournament groups.
+                            </li>
+
+                            <li>
+                                Use CSS animations to simulate
+                                the tournament draw machine.
+                            </li>
+
+                            <li>
+                                Dynamically update the results
+                                and draw progress using JavaScript.
+                            </li>
+
+                            <li>
+                                Utilise browser LocalStorage
+                                to retain saved player information.
+                            </li>
+
+                            <li>
+                                Implement functionality to copy
+                                structured results into Excel.
+                            </li>
+
+                            <li>
+                                Host the application using
+                                GitHub Pages without requiring
+                                a separate backend server.
+                            </li>
+
+                        </ul>
+
+                    </details>
+
+
+                    <!-- ======================================
+                         SECTION 7.3.8: PROJECT OUTCOME
+                         ====================================== -->
+
+                    <div class="project-outcome">
+
+                        <h4>
+
+                            <i data-lucide="check-circle"
+                               aria-hidden="true"></i>
+
+                            Project Outcome
+
+                        </h4>
+
+                        <p>
+                            A browser-based tournament management
+                            application capable of organising
+                            player groups, performing random
+                            tournament draws and presenting
+                            results through an interactive
+                            user interface.
+                        </p>
+
+                        <p>
+                            The project demonstrates the
+                            practical application of frontend
+                            software development, combining
+                            programming, problem-solving,
+                            data handling and user experience
+                            design.
+                        </p>
+
+                        <p>
+                            The application runs directly within
+                            this website and requires no
+                            additional software installations.
+                        </p>
+
+                    </div>
+
+
+                    <!-- ======================================
+                         SECTION 7.3.9: LAUNCH APPLICATION
+
+                         This hyperlink opens the Tournament
+                         Manager HTML file.
+
+                         Both files are located in the pages
+                         folder, so ../ is not required.
+
+                         The absence of target="_blank" means
+                         the application opens in the same tab.
+                         ====================================== -->
+
+                    <div class="project-actions">
+
+                        <a href="tournament-manager.html"
+                           class="project-button">
+
+                            <i data-lucide="play-circle"
+                               aria-hidden="true"></i>
+
+                            Launch Tournament Manager
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================================
+                     SECTION 8: FUTURE PROJECT DEVELOPMENT
+
+                     Additional projects can be added here.
+
+                     NEXT PROJECT NUMBER: PROJECT 003
 
                      Each project should contain:
 
@@ -870,20 +1377,16 @@
                      4.  Project Status
                      5.  Project Description
                      6.  Project Objective
-                     7.  Technical Architecture
+                     7.  Technical Architecture or Workflow
                      8.  Technologies Used
                      9.  Technical Implementation
                      10. Project Outcome
-                     11. Future Improvements
+                     11. Future Improvements (if relevant)
                      12. Project Demonstration
 
-                     Example:
-
-                     <article class="featured-project">
-
-                         Project 002 content goes here.
-
-                     </article>
+                     To create a new project, copy an existing
+                     featured-project article and update
+                     its contents and unique ID.
 
                      No placeholder projects are displayed
                      to website visitors.
@@ -899,6 +1402,8 @@
 
     <!-- ======================================================
          SECTION 9: WEBSITE FOOTER
+
+         Reuses the existing footer styling from style.css.
          ====================================================== -->
 
     <footer class="site-footer">
@@ -908,10 +1413,8 @@
         <p>Data | Football | Golf | Development</p>
 
         <p>
-
             &copy; 2026 Tony Aplin.
             All rights reserved.
-
         </p>
 
     </footer>
@@ -919,12 +1422,12 @@
 
     <!-- ======================================================
          SECTION 10: JAVASCRIPT LIBRARIES
-         ====================================================== -->
 
-    <!-- Initialise the Lucide icon library.
+         Initialise the Lucide icon library.
 
          The condition prevents an error if the external
-         icon library is unavailable. -->
+         icon library is unavailable.
+         ====================================================== -->
 
     <script>
 
